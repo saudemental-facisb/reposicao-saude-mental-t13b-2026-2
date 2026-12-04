@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividades de Saúde Mental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* VOICE: clínico, calmo, de sala de aula — instruções curtas, nada de enfeite
+   IDEA: a mesa da atividade em grupo — tabela impressa e fichas recortadas
+   PICTURE: a própria tabela, com fichas coloridas por tipo (C, E, P, I)
+   COLOUR and TYPE: branco, tinta grafite, quatro cores de ficha; Source Serif 4 + Source Sans 3
+   LAYOUT: tabela à esquerda, monte de fichas à direita (empilha no celular) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16171a);--panel:light-dark(#f4f4f2,#202226);--ink:light-dark(#1d1d1f,#ececea);--mute:light-dark(#5d5d63,#a7a7ad);--line:light-dark(#d9d9d6,#36383d);
+--acc:light-dark(#0d5c63,#5fc2c9);
+--C:light-dark(#6b2d5c,#d9a0c9);--Cb:light-dark(#f6ecf3,#2e2029);
+--E:light-dark(#0d5c63,#7fd0d6);--Eb:light-dark(#e6f3f3,#16292b);
+--P:light-dark(#8a4b00,#f0b56a);--Pb:light-dark(#fbf0e2,#2e2416);
+--I:light-dark(#2f4a8a,#9db6f0);--Ib:light-dark(#ebeff9,#1c2233)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
+.eyebrow{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:8px}
+.lead{color:var(--mute);max-width:62ch;font-size:17px;margin:12px 0 0}
+button,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1a1b)}
+.btn:focus-visible,.slot:focus-visible,.card:focus-visible,.act:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* início */
+.grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:32px}
+.act{display:flex;flex-direction:column;gap:10px;min-height:210px;padding:22px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:inherit;position:relative;overflow:hidden}
+a.act:hover{border-color:var(--acc);transform:translateY(-2px)}
+.act{transition:transform .15s,border-color .15s}
+.act .num{font:700 44px/1 "Source Serif 4",serif;color:var(--acc)}
+.act h3{font-size:21px}.act p{margin:0;color:var(--mute);font-size:15px}
+.act .tag{margin-top:auto;font-weight:700;font-size:14px;color:var(--acc)}
+.act.off{opacity:.62}.act.off .num,.act.off .tag{color:var(--mute)}
+.chips{position:absolute;right:-8px;top:14px;display:flex;flex-direction:column;gap:5px;transform:rotate(6deg)}
+.chips i{display:block;width:46px;height:16px;border-radius:4px;background:var(--Cb);border:2px solid var(--C)}
+.chips i:nth-child(2){background:var(--Eb);border-color:var(--E);margin-left:10px}.chips i:nth-child(3){background:var(--Pb);border-color:var(--P)}.chips i:nth-child(4){background:var(--Ib);border-color:var(--I);margin-left:6px}
+.how{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;padding-left:44px;position:relative;color:var(--mute)}
+.how li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--ink)}
+.how b{color:var(--ink)}
+/* atividade */
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-weight:600;text-decoration:none;margin-bottom:6px}
+.ids{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:22px 0 8px}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+label.f input,label.f textarea{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:400}
+.instr{background:var(--panel);border-radius:12px;padding:14px 18px;margin:14px 0 22px;font-size:15.5px}
+.instr p{margin:4px 0}
+.instr .ih{font:700 17px "Source Sans 3",sans-serif;margin:14px 0 4px}.instr .ih:first-child{margin-top:2px}
+.instr ul,.instr ol{margin:4px 0;padding-left:22px}.instr li{margin:4px 0}.instr li ul{margin-top:2px}
+.instr .tip{margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--bg);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.board{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bh,.br{display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr))}
+.bh div{padding:10px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.grp{padding:8px 12px;font:700 13.5px "Source Sans 3",sans-serif;letter-spacing:.02em;background:var(--panel);border-bottom:1px solid var(--line);color:var(--mute)}
+.br{border-bottom:1px solid var(--line)}.br:last-child{border-bottom:0}
+.rn{padding:12px;font-weight:700;font-size:15px;line-height:1.25;border-right:1px solid var(--line)}
+.slot{margin:6px;min-height:104px;border:2px dashed var(--line);border-radius:9px;background:none;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.slot.hint{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.slot .lb{display:none;font-size:12px;font-weight:700}
+.slot.full{border-style:solid;border-color:var(--c);background:var(--cb);color:var(--ink)}
+.slot .code,.card .code{font-weight:700;color:var(--c);font-size:14px}
+.slot .tx{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.slot .x{margin-top:auto;font-size:12px;color:var(--mute)}
+.bank{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.bank header{padding:12px 14px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tab{min-height:38px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
+.tab[aria-pressed=true]{background:var(--c);border-color:var(--c);color:light-dark(#fff,#111)}
+.cards{overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.card{border:1px solid var(--c);border-left-width:6px;background:var(--bg);border-radius:9px;padding:10px 12px;text-align:left;cursor:grab;font-size:14.5px;line-height:1.4;display:block;width:100%}
+.card.sel{box-shadow:0 0 0 3px var(--c);background:var(--cb)}
+.card .code{display:block;margin-bottom:2px}
+.empty{color:var(--mute);font-size:14px;padding:6px 2px}
+.C{--c:var(--C);--cb:var(--Cb)}.E{--c:var(--E);--cb:var(--Eb)}.P{--c:var(--P);--cb:var(--Pb)}.I{--c:var(--I);--cb:var(--Ib)}
+.bottom{margin-top:26px;display:grid;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{color:var(--mute);font-size:14px}
+.prog{height:8px;border-radius:5px;background:var(--panel);overflow:hidden;width:180px}.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:0;width:min(560px,94vw);max-height:86vh}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlg{padding:20px;display:flex;flex-direction:column;gap:12px;max-height:86vh;overflow:auto}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .cards{padding:0;overflow:visible}
+#print{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:1060px){.stage{grid-template-columns:1fr}.bank{position:static;max-height:none}.cards{max-height:420px}}
+@media(max-width:760px){.ids{grid-template-columns:1fr}.bh{display:none}
+.br{grid-template-columns:1fr 1fr}.rn{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.slot .lb{display:block}.slot{min-height:90px}}
+@media(max-width:420px){.br{grid-template-columns:1fr}}
+/* ===== Atividade lúdica: trilha ===== */
+.tri{--k:#2f6fd6}
+.tri h1,.tri h2,.tri h3{font-family:"Fredoka","Source Sans 3",sans-serif;font-weight:600}
+.trail{margin:22px 0 8px;background:light-dark(#eef5ff,#1a2233);border-radius:18px;padding:16px clamp(12px,2vw,24px) 10px}
+.trail svg{display:block;width:100%;height:auto;overflow:visible}
+.stops{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px;margin-top:4px}
+.stop{border:0;background:none;cursor:pointer;min-height:44px;padding:6px 4px;border-radius:10px;text-align:center;font-weight:600;font-size:14px;line-height:1.2;color:var(--ink)}
+.stop small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.stop[aria-current=true]{background:var(--bg);box-shadow:0 2px 0 var(--line)}
+.sthead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;justify-content:space-between;margin:26px 0 14px}
+.sthead p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:700;font-size:14px;background:var(--panel)}
+.deck{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.table{position:relative;background:light-dark(#fff7ea,#2a2418);border-radius:20px;padding:22px;min-height:340px;display:flex;flex-direction:column;gap:14px}
+.pc{position:relative;background:var(--bg);border-radius:16px;border:2px solid var(--line);box-shadow:0 10px 0 -4px light-dark(#e9dcc4,#1b170f),0 14px 24px -12px rgb(0 0 0/.25);padding:28px 26px 24px 26px;min-height:230px;font-size:18px;line-height:1.5;transition:transform .22s ease,opacity .22s ease;transform:rotate(-1deg)}
+.pc .no{position:absolute;top:-14px;left:18px;background:var(--k);color:#fff;font:600 18px/1 "Fredoka",sans-serif;border-radius:12px;padding:8px 12px}
+.pc .in{position:absolute;top:-14px;right:16px;font-weight:700;font-size:13px;border-radius:12px;padding:6px 10px;background:var(--bc);color:#fff}
+.pc.fly{transform:translateY(60px) scale(.85) rotate(4deg);opacity:0}
+.pc.done{transform:rotate(-1deg)}
+.nav2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.nav2 .status{font-size:14.5px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bx{--bc:#888;position:relative;min-height:96px;border-radius:16px;border:2px solid var(--bc);background:color-mix(in srgb,var(--bc) 10%,var(--bg));cursor:pointer;padding:30px 12px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;color:var(--ink);transition:transform .12s}
+.bx::before{content:"";position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:6px 6px 2px 2px;background:var(--bc);opacity:.85}
+.bx:hover{transform:translateY(-2px)}.bx:active{transform:translateY(1px)}
+.bx b{font:600 20px/1.1 "Fredoka",sans-serif;color:var(--bc)}
+.bx span{font-size:13.5px;color:var(--mute);line-height:1.25}
+.bx em{position:absolute;right:10px;top:26px;font-style:normal;font-weight:700;font-size:13px;background:var(--bc);color:#fff;border-radius:10px;padding:1px 8px}
+.bx.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--bc) 45%,transparent)}
+.bx kbd{font:12px/1 "Source Sans 3",sans-serif;color:var(--mute);margin-top:auto}
+.bins{margin-top:20px;display:grid;gap:10px}
+.bin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--panel)}
+.bin>b{font-size:14px;margin-right:6px;color:var(--bc);min-width:9em}
+.chip{min-width:40px;min-height:36px;border-radius:9px;border:1.5px solid var(--bc);background:var(--bg);font-weight:700;cursor:pointer;color:var(--ink)}
+.chip.cur{background:var(--bc);color:#fff}
+.tfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.tfc{border-radius:16px;border:2px solid var(--line);padding:16px 18px;background:var(--bg)}
+.tfc h3{font-size:20px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.tfc h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-size:16px}
+.tfi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed var(--line);font-size:15.5px;line-height:1.4}
+.tfi>b{color:var(--k)}
+.vf{display:flex;gap:6px}
+.vf button{width:46px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font:600 18px "Fredoka",sans-serif;cursor:pointer;color:var(--ink)}
+.vf button[aria-pressed=true].v{background:#2e9a5b;border-color:#2e9a5b;color:#fff}
+.vf button[aria-pressed=true].f{background:#c2414b;border-color:#c2414b;color:#fff}
+.finish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:10px}
+.score{display:grid;gap:10px}
+.score div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--panel);font-weight:600}
+.score .bar2{grid-column:1/-1;height:10px;border-radius:6px;background:var(--bg);overflow:hidden}.score .bar2 i{display:block;height:100%;background:var(--k)}
+.flag svg{width:100%;height:auto;max-height:280px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}.pc{transition:none}}
+@media(max-width:860px){.bx kbd{display:none}.deck,.finish{grid-template-columns:1fr}.pc{font-size:17px;min-height:0}}
+@media(max-width:520px){.nav2 .status{flex-basis:100%;order:-1;text-align:center}.stops{grid-template-columns:repeat(3,minmax(0,1fr))}.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.bx{min-height:84px}.bin>b{min-width:100%}}
+.pc.big{display:grid;place-items:center;text-align:center;font:600 clamp(30px,4vw,42px)/1.15 "Fredoka",sans-serif;min-height:220px}
+.chip.ok{background:color-mix(in srgb,var(--bc) 16%,var(--bg))}
+.chip.ok.cur,.chip.cur{background:var(--bc);color:#fff}
+.pickh{font-size:18px;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.opt{min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;text-align:left;font-weight:600;font-size:15px;line-height:1.25;color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:2px;transition:transform .12s,border-color .12s}
+.opt:hover{border-color:var(--k);transform:translateY(-1px)}
+.opt.on{background:var(--k);border-color:var(--k);color:#fff}
+.opt.used{opacity:.5;border-style:dashed}
+.opt small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.opt:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+.table .bin{margin-top:4px}
+/* ===== Caso clínico ===== */
+.cs h1,.cs h2,.cs h3{font-family:"Fredoka","Source Sans 3",sans-serif;font-weight:600}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;margin-top:22px}
+.chart{background:light-dark(#f7f9fc,#1c2129);border:1px solid var(--line);border-radius:16px;padding:20px 22px;background-image:repeating-linear-gradient(0deg,transparent 0 30px,light-dark(#e8eef7,#232a35) 30px 31px)}
+.chart h2{font-size:26px;margin:10px 0 8px}.chart p{margin:0 0 10px;font-size:16.5px}
+.hl{background:light-dark(#fff3cd,#3a3218);border-radius:8px;padding:8px 12px;font-weight:600}
+.rules{margin-top:18px;border:2px dashed var(--line);border-radius:16px;padding:18px 22px}
+.rules ul{margin:8px 0 16px;padding-left:20px}.rules li{margin:4px 0}
+.qq{font-size:24px;margin:24px 0 12px}
+.choices{display:grid;gap:10px}
+.choice{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px;line-height:1.45;color:var(--ink);min-height:56px;transition:transform .12s,border-color .12s}
+.choice:hover{border-color:#1f8a9e;transform:translateY(-1px)}
+.choice .lt{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:600 18px "Fredoka",sans-serif;background:var(--panel)}
+.choice.x{opacity:.55;cursor:not-allowed;text-decoration:line-through;border-style:dashed}
+.choice.x small{display:block;text-decoration:none;color:#c2414b;font-weight:600;font-size:13px}
+.choice:focus-visible{outline:3px solid #1f8a9e;outline-offset:2px}
+.out{border-radius:18px;padding:22px 24px;border:2px solid}
+.out h2{font-size:25px;margin:6px 0 10px}.out h3{font-size:18px;margin:14px 0 4px}.out p{margin:0 0 10px}
+.out.bad{border-color:#c2414b;background:light-dark(#fdf0f0,#2c1a1c)}
+.out.good{border-color:#2e8f57;background:light-dark(#eef8f1,#162a1f)}
+.badge{display:inline-block;margin-top:10px;font:600 15px "Fredoka",sans-serif;color:#fff;border-radius:10px;padding:4px 12px}
+.bad .badge{background:#c2414b}.good .badge{background:#2e8f57}
+.you{font-size:15px;color:var(--mute);font-style:italic}
+.out .btn{margin-top:8px}
+.chart.good{background-image:none;border-color:#2e8f57}
+.sum{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.sum div{background:var(--bg);border-radius:12px;padding:12px 16px;min-width:150px}.sum b{display:block;font:600 30px "Fredoka",sans-serif}.sum small{color:var(--mute)}
+.mon{position:sticky;top:12px;background:#0f1a1f;color:#d9f2ee;border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:inset 0 0 0 2px #1d3038}
+.mon small{display:block;font-size:12.5px;color:#8fb5ae}
+.mh b{display:block;font:600 17px "Fredoka",sans-serif;color:#fff}.mh span{font-size:14px;color:#8fb5ae}
+.ecg{height:60px;border-radius:10px;background:#09130f;overflow:hidden}
+.ecg svg{width:200%;height:100%;animation:ecg 2.4s linear infinite}
+.ecg path{fill:none;stroke:#3ee08f;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.ecg.alarm path{stroke:#ff5d6c}.ecg.alarm svg{animation-duration:1.1s}
+@keyframes ecg{to{transform:translateX(-50%)}}
+.vit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vit div{background:#152329;border-radius:8px;padding:6px 8px}.vit b{font:600 18px "Fredoka",sans-serif;color:#fff;white-space:nowrap}
+.vit .status{grid-column:1/-1;color:#8fb5ae;margin:0;font-size:13.5px}
+.ciwa{background:#2a1d10;border-radius:10px;padding:8px 10px}.ciwa b{font:600 28px "Fredoka",sans-serif;color:#ffb35c}
+.dots{display:flex;gap:5px;margin:4px 0}.dots i{flex:1;height:8px;border-radius:4px;background:#24363d}.dots i.ok{background:#3ee08f}.dots i.cur{background:#7fd0d6}
+.prog2 span{font-size:13px;color:#8fb5ae}
+.errs b{font:600 24px "Fredoka",sans-serif;color:#ff8c96}
+@media(prefers-reduced-motion:reduce){.ecg svg{animation:none}}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.mon{position:static;order:-1;grid-template-columns:1fr 1fr}.mon .ecg,.mon .vit,.mon .mh{grid-column:1/-1}}
+/* ===== Caça-pistas ===== */
+.pz h1,.pz h2,.pz h3{font-family:"Fredoka","Source Sans 3",sans-serif;font-weight:600}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px;scroll-margin-top:10px}
+.ctab{min-height:48px;min-width:78px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.ctab small{font-weight:400;font-size:12px;color:var(--mute)}
+.ctab.ok{border-color:#2e8f57;background:color-mix(in srgb,#2e8f57 10%,var(--bg))}.ctab.ok small{color:#2e8f57;font-weight:700}
+.ctab.cur{border-color:#b8860b;box-shadow:0 0 0 3px color-mix(in srgb,#f2c230 55%,transparent)}
+.ctab.fin{border-style:dashed}
+.vcard{background:light-dark(#fffdf5,#211f18);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 12px 26px -18px rgb(0 0 0/.4)}
+.vcard header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.vcard header b{display:block;font:600 20px "Fredoka",sans-serif}.vcard header span{color:var(--mute)}
+.mag{width:44px;height:44px;border-radius:12px;background:#f2c230;color:#1d1d1f;display:grid;place-items:center;flex:none}.mag svg{width:28px;height:28px}
+.vtext{font-size:18.5px;line-height:1.9;margin:0 0 16px;max-width:78ch}
+.seg{cursor:pointer;border-radius:4px;padding:1px 0;transition:background-color .12s}
+.seg:hover{background-color:color-mix(in srgb,#f2c230 28%,transparent)}
+.seg.on{background-color:light-dark(#ffe45c,#8a6d00);background-image:none;box-shadow:0 0 0 2px light-dark(#ffe45c,#8a6d00)}
+.seg:focus-visible{outline:2px solid #b8860b;outline-offset:2px}
+.answered .seg{cursor:default}
+.seg.hit{background:light-dark(#c9efd6,#1d4a30);background-image:none;box-shadow:0 0 0 2px light-dark(#c9efd6,#1d4a30)}
+.seg.miss{background:none;outline:2px dashed #d9651a;outline-offset:1px}
+.seg.wrong{background:light-dark(#fde2e2,#4a1d22);text-decoration:line-through;text-decoration-color:#c2414b}
+.seg sup{font:700 11px "Source Sans 3",sans-serif;margin-left:3px;vertical-align:super}
+.seg.hit sup{color:#2e8f57}.seg.miss sup{color:#d9651a}.seg.wrong sup{color:#c2414b}
+.gab{margin-top:18px;border:2px solid #2e8f57;border-radius:18px;padding:20px 24px}
+.gab h2{font-size:24px;margin:10px 0 8px}.gab h3{font-size:18px;margin:16px 0 6px}.gab p{margin:0 0 10px}
+.score3{display:flex;flex-wrap:wrap;gap:12px}
+.score3 div{background:var(--panel);border-radius:12px;padding:10px 14px;min-width:150px}
+.score3 b{display:block;font:600 28px "Fredoka",sans-serif}.score3 small{color:var(--mute)}
+.score3 .g b{color:#2e8f57}.score3 .r b{color:#c2414b}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plist li{padding:10px 12px;border-radius:10px;background:var(--panel);border-left:5px solid #2e8f57}
+.plist li.n{border-left-color:#d9651a}
+.plist li span{display:block;font-size:13px;font-weight:700;color:#2e8f57}.plist li.n span{color:#d9651a}
+.plist b{margin-right:4px}
+.nextp{background:light-dark(#eef5ff,#1a2233);border-radius:10px;padding:10px 12px;margin-top:14px!important}
+.sumt{border-collapse:collapse;width:100%;margin:16px 0}.sumt th,.sumt td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.sumt td:nth-child(3),.sumt td:nth-child(4),.sumt th:nth-child(3),.sumt th:nth-child(4){text-align:right;white-space:nowrap}
+@media(max-width:600px){.vtext{font-size:17px;line-height:1.85}.ctab{min-width:64px}}
+@media print{
+ #print .boxes-p td:first-child{width:28%}
+ #print .tfp td,#print .tfp th{text-align:center}
+ #print .att{margin:0 0 5px;padding-left:6px;border-left:3px solid #2e8f57}#print .att.n{border-color:#c2414b}
+}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ :root{color-scheme:light}
+ body{background:#fff;color:#000;font-size:10.5pt}
+ #app,dialog,.confetti{display:none!important}
+ #print{display:block}
+ #print h1{font-size:18pt}#print .meta{margin:6px 0 10px;font-size:10.5pt}
+ #print table{width:100%;border-collapse:collapse;table-layout:fixed}
+ #print th,#print td{border:1px solid #888;padding:5px 6px;vertical-align:top;font-size:9pt;line-height:1.3}
+ #print th{background:#eee;text-align:left}
+ #print td b{display:block;font-size:10pt}
+ #print tr{break-inside:avoid}
+ #print .g td{background:#f2f2f2;font-weight:700}
+ #print .sec{margin-top:12px;break-inside:avoid}
+ #print .blank{color:#999;font-style:italic}
+}
+</style>
+</head>
+<body>
+<style>.back{display:none!important}</style>
+<div id="app"></div>
+<div id="print"></div>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+{
+/* ======== CONTEÚDO DAS ATIVIDADES ========
+   Para liberar uma nova atividade, preencha "cols", "groups" e "cards" e troque status para "aberta". */
+const ONLY='atividade-3';
+const CTX='Reposição · UC Saúde Mental · T13B · 2º semestre de 2026';
+const TURMA='T13B';
+const ACTIVITIES_ALL = [
+ {id:'atividade-1', n:1, status:'aberta',
+  title:'Transtornos Funcionais',
+  topic:'Transtornos de sintomas somáticos e relacionados e transtornos dissociativos',
+  cols:[{k:'C',label:'Característica'},{k:'E',label:'Exemplo'},{k:'P',label:'Diferencial'},{k:'I',label:'Investigar'}],
+  groups:[
+   {label:'Sintomas somáticos e transtornos relacionados', rows:['Transtorno de sintomas somáticos','Transtorno de ansiedade de doença','Transtorno neurológico funcional / conversivo','Transtorno factício']},
+   {label:'Transtornos dissociativos', rows:['Amnésia dissociativa','Despersonalização / desrealização','Transtorno dissociativo de identidade']}
+  ],
+  cards:{
+   C1:'Experiências persistentes ou recorrentes de distanciamento de si, do próprio corpo ou do ambiente.',
+   C2:'Um ou mais sintomas físicos causam sofrimento ou prejuízo e se acompanham de pensamentos, sentimentos ou comportamentos excessivos relacionados aos sintomas ou à saúde.',
+   C3:'Incapacidade de recordar informações autobiográficas importantes, além do que seria esperado pelo esquecimento comum.',
+   C4:'Preocupação persistente em ter ou adquirir uma doença grave, com sintomas físicos ausentes ou leves.',
+   C5:'Perturbação da identidade, com dois ou mais estados distintos e lacunas recorrentes de memória que ultrapassam o esquecimento comum.',
+   C6:'A pessoa falsifica sinais ou sintomas, ou induz doença ou lesão, associando esse comportamento ao engano.',
+   C7:'Um ou mais sintomas de alteração da função motora ou sensitiva apresentam incompatibilidade com padrões neurológicos reconhecidos.',
+   E1:'Após um acontecimento violento, uma pessoa não consegue se lembrar de informações importantes sobre o episódio. A perda de memória ultrapassa o esquecimento habitual e não é explicada por substâncias ou lesão cerebral identificada.',
+   E2:'Um paciente afirma ter certeza de que seus órgãos foram substituídos por máquinas. Mantém essa convicção apesar de evidências contrárias e não considera que possa estar enganado.',
+   E3:'Há oito meses, um paciente teme ter câncer. Apesar de não apresentar sintomas físicos relevantes e de receber avaliação clínica tranquilizadora, verifica o corpo repetidamente em busca de sinais da doença.',
+   E4:'Uma pessoa apresenta descontinuidades recorrentes na vivência da própria identidade. Encontra registros de ações cotidianas que não se lembra de ter realizado; outras pessoas observam mudanças marcantes em seu comportamento e forma de se apresentar.',
+   E5:'Uma pessoa apresenta episódios súbitos de medo intenso, com palpitações, falta de ar e sensação de que vai morrer; os sintomas atingem rapidamente seu pico e depois diminuem.',
+   E6:'Uma paciente apresenta fraqueza na perna. Ao exame, a força varia conforme a tarefa, e o sinal de Hoover é positivo. A avaliação clínica indica incompatibilidade com padrões neurológicos reconhecidos.',
+   E7:'Uma paciente relata repetidamente: “Parece que estou olhando para mim de fora e que tudo ao redor está como num sonho”. Ela reconhece que se trata de uma sensação, embora fique muito incomodada.',
+   E8:'Durante uma internação, é identificada adulteração de uma amostra de urina pelo próprio paciente, que se apresenta como doente. A investigação não identifica recompensa externa evidente.',
+   E9:'Há mais de um ano, uma paciente convive com dor abdominal que prejudica seu trabalho. Passa grande parte do dia preocupada com os sintomas e buscando avaliações, com ansiedade desproporcional mesmo após investigação e acompanhamento.',
+   P1:'Há evidência de falsificação ou indução intencional de sinais, sintomas ou doença, mesmo sem recompensa externa evidente. A motivação psicológica não precisa ser conhecida.',
+   P2:'A perda envolve informações da própria história de vida e excede o esquecimento comum. Pode ocorrer com fuga dissociativa.',
+   P3:'O sofrimento relacionado aos sintomas físicos e a resposta excessiva a eles são centrais. Uma doença clínica pode coexistir e não exclui automaticamente o diagnóstico.',
+   P4:'A pessoa pode sentir que ela própria ou o mundo são irreais, mas reconhece que se trata de uma experiência subjetiva: o teste de realidade permanece preservado.',
+   P5:'A produção intencional de sintomas é explicada por um incentivo externo evidente, como evitar uma obrigação legal ou obter compensação financeira.',
+   P6:'O sintoma neurológico não é caracterizado por produção intencional. O diagnóstico se apoia em achados clínicos positivos, não apenas em exames normais.',
+   P7:'As lacunas de memória ocorrem junto a uma perturbação da identidade. Mudanças isoladas de humor ou comportamento não são suficientes para o diagnóstico.',
+   P8:'A preocupação principal é ter ou desenvolver uma doença grave. Diferentemente do quadro com sintomas somáticos proeminentes, aqui os sintomas físicos são ausentes ou leves.',
+   I1:'Verificar registros e evidências objetivas de falsificação ou indução, compartilhar informações com a equipe e investigar se existe recompensa externa evidente.',
+   I2:'Perguntar se a pessoa se percebe como observadora de si ou se o ambiente parece irreal; verificar se reconhece essas experiências como sensações e investigar possíveis efeitos de substâncias.',
+   I3:'Caracterizar o padrão da lacuna autobiográfica e avaliar possíveis causas, como lesão cerebral, crises epilépticas e uso de substâncias, conforme o contexto.',
+   I4:'Identificar como os sintomas físicos afetam a rotina e quanto tempo e energia são dedicados à preocupação com eles; avaliar também possíveis condições clínicas associadas.',
+   I5:'Investigar exclusivamente se exames laboratoriais e de imagem estão normais: se estiverem, o diagnóstico psiquiátrico estará confirmado.',
+   I6:'Investigar se existem relatos de períodos cotidianos dos quais a pessoa não se recorda e descontinuidades na identidade, além do sofrimento ou prejuízo associados.',
+   I7:'Caracterizar o sintoma motor ou sensitivo e procurar sinais positivos no exame clínico, sem deixar de avaliar possíveis condições neurológicas coexistentes.',
+   I8:'Perguntar sobre a doença temida, a intensidade de eventuais sintomas físicos e se a pessoa procura avaliações repetidas ou evita cuidados por medo.'
+  }},
+ {id:'atividade-2', n:2, status:'aberta', type:'trilha', kicker:'Prática de psiquiatria infantil',
+  title:'Trilha da psiquiatria infantil',
+  topic:'Neurodesenvolvimento, transtornos disruptivos e particularidades da infância e adolescência',
+  lead:'Três paradas e uma linha de chegada. Classifique os cartões, descubra quem é quem e julgue as afirmações.',
+  data:null},
+ {id:'atividade-3', n:3, status:'aberta', type:'trilha', kicker:'Transtornos por uso de substâncias',
+  title:'Plantão de TUS',
+  topic:'Classificação das SPA, conceitos em TUS e quadros clínicos de intoxicação, abstinência e complicações',
+  lead:'Um aquecimento, duas etapas e uma linha de chegada. Classifique as substâncias, combine vinhetas e conceitos e atenda os pacientes do plantão.',
+  data:{"stops": [{"type": "deck", "title": "Que tipo de SPA?", "sub": "Aquecimento", "color": "#c2414b", "word": "Substância", "intro": "Classifique cada substância psicoativa (SPA) pelo efeito predominante sobre o sistema nervoso central.", "cards": {"1": "Cocaína / crack", "2": "Anfetamina", "3": "Ecstasy (MDMA)", "4": "Nicotina", "5": "Álcool", "6": "Benzodiazepínicos", "7": "Opioides", "8": "Solventes inalantes", "9": "Maconha", "10": "LSD", "11": "Cogumelos", "12": "Anticolinérgicos"}, "boxes": [{"k": "EST", "label": "Estimulantes", "full": "Aceleram a atividade do SNC", "c": "#d9651a"}, {"k": "DEP", "label": "Depressores", "full": "Diminuem a atividade do SNC", "c": "#2f6fd6"}, {"k": "PER", "label": "Perturbadores", "full": "Alteram a percepção", "c": "#7a4fc4"}], "big": true}, {"type": "match", "title": "Conceitos em jogo", "sub": "1ª etapa", "color": "#2f6fd6", "word": "Vinheta", "intro": "Cada vinheta ilustra um conceito. Leia a vinheta e escolha a carta-conceito correspondente. Cada carta é usada uma única vez.", "items": [{"id": "1", "label": "1", "text": "Após fumar pequena quantidade de cannabis, um estudante percebe relaxamento, discreta alteração da percepção temporal e aumento do apetite. Permanece orientado, conversa normalmente e não apresenta sofrimento, comportamento perigoso ou prejuízo funcional relevante."}, {"id": "2", "label": "2", "text": "Uma jovem é levada ao pronto-atendimento depois de usar cocaína em uma festa. Apresenta agitação, fala acelerada, midríase, sudorese, taquicardia e ideias persecutórias. As alterações surgiram após o consumo e não estavam presentes anteriormente."}, {"id": "3", "label": "3", "text": "Homem que consumia álcool diariamente reduziu abruptamente a quantidade há aproximadamente 18 horas. Evoluiu com ansiedade, tremores, náuseas, sudorese, taquicardia e dificuldade para dormir. Permanece consciente e orientado, mas os sintomas estão se intensificando."}, {"id": "4", "label": "4", "text": "Ao passar em frente ao local onde costumava comprar crack, um paciente sente desejo súbito e intenso de consumir a droga. Refere dificuldade para pensar em outra coisa naquele momento, embora esteja há quatro meses sem usar e não apresente sintomas físicos."}, {"id": "5", "label": "5", "text": "Uma mulher percebe que duas latas de cerveja produziam anteriormente desinibição e sonolência. Após meses de consumo frequente, precisa ingerir aproximadamente seis latas para experimentar alterações semelhantes, apesar de utilizar a bebida no mesmo contexto."}, {"id": "6", "label": "6", "text": "Paciente em uso prolongado de clonazepam, na dose prescrita e sem busca compulsiva ou prejuízos relacionados ao medicamento, apresenta tremores, insônia e ansiedade após redução abrupta. O organismo havia se adaptado à exposição continuada, embora não houvesse evidências de comportamento aditivo."}, {"id": "7", "label": "7", "text": "Um homem afirma que só consegue conversar, relaxar ou enfrentar encontros sociais depois de beber. Quando está sem álcool, não apresenta tremores, sudorese ou outros sinais fisiológicos, mas sente-se emocionalmente incapaz de funcionar sem recorrer à bebida."}, {"id": "8", "label": "8", "text": "Após oito meses sem consumir cocaína, uma paciente usa a substância uma única vez durante uma festa. No dia seguinte, procura sua equipe, retoma o plano terapêutico e não mantém o consumo nos dias subsequentes."}, {"id": "9", "label": "9", "text": "Depois de um período sem beber, um homem volta a consumir álcool em diferentes dias da semana. Em poucas semanas, retorna ao padrão anterior, com faltas ao trabalho, conflitos familiares e dificuldade para interromper o consumo."}, {"id": "10", "label": "10", "text": "Adolescente é encontrado inconsciente após ingerir comprimidos vendidos como analgésicos opioides. Apresenta frequência respiratória de seis incursões por minuto, miose e saturação de oxigênio reduzida, necessitando de ventilação e administração de naloxona."}, {"id": "11", "label": "11", "text": "Uma equipe fornece naloxona e treinamento aos familiares de pessoas que usam opioides, oferece materiais estéreis e orienta sobre prevenção de infecções. O acesso ao cuidado não depende da interrupção imediata do consumo."}, {"id": "12", "label": "12", "text": "Um motorista relata usar cannabis antes de dirigir porque acredita que fica mais atento. Até o momento, não sofreu acidentes nem apresenta dano identificado, mas o comportamento aumenta de maneira relevante a probabilidade de prejuízo para ele e para terceiros."}, {"id": "13", "label": "13", "text": "Segundo a CID-10, um paciente mantém consumo de álcool associado a episódios depressivos diretamente relacionados à bebida e a lesão hepática documentada. Não reúne o conjunto necessário para a categoria de dependência prevista nessa classificação, mas já existe dano demonstrável à saúde."}, {"id": "14", "label": "14", "text": "Segundo a CID-10, durante o último ano o uso de álcool passou a ocupar posição central na vida de uma paciente. Ela apresenta forte impulso para beber, dificuldade de controlar o consumo, progressivo abandono de outros interesses, aumento das quantidades e manutenção do comportamento apesar do dano conhecido."}, {"id": "15", "label": "15", "text": "Segundo o DSM-5-TR, um homem apresentou, em 12 meses, desejo persistente de reduzir o consumo, muito tempo dedicado à obtenção e à recuperação dos efeitos, falhas no trabalho e continuidade do uso apesar de conflitos familiares. A classificação reúne esses fenômenos em uma categoria dimensional, graduada pela quantidade de critérios preenchidos."}, {"id": "16", "label": "16", "text": "Em determinados fins de semana, um jovem permanece por muitas horas consumindo repetidamente grandes quantidades de cocaína, quase sem dormir ou se alimentar. Entre esses episódios, pode passar dias sem utilizar a substância. O padrão se caracteriza pela concentração do consumo em períodos delimitados de alta intensidade."}, {"id": "17", "label": "17", "text": "Uma paciente que anteriormente preenchia critérios para transtorno por uso de estimulantes permanece há sete meses sem preencher nenhum deles, embora ocasionalmente ainda relate desejo de usar. Segundo o DSM-5-TR, esse desejo isolado não impede a aplicação do especificador correspondente."}], "options": [{"id": "Abstinência", "label": "Abstinência"}, {"id": "Dependência física", "label": "Dependência física"}, {"id": "Dependência psíquica", "label": "Dependência psíquica"}, {"id": "Efeito da substância", "label": "Efeito da substância"}, {"id": "Fissura ou craving", "label": "Fissura ou craving"}, {"id": "Intoxicação", "label": "Intoxicação"}, {"id": "Lapso", "label": "Lapso"}, {"id": "Overdose", "label": "Overdose"}, {"id": "Recaída", "label": "Recaída"}, {"id": "Redução de danos", "label": "Redução de danos"}, {"id": "Remissão", "label": "Remissão"}, {"id": "Síndrome de dependência", "label": "Síndrome de dependência"}, {"id": "Tolerância", "label": "Tolerância"}, {"id": "Transtorno por uso de substância", "label": "Transtorno por uso de substância"}, {"id": "Uso de risco", "label": "Uso de risco"}, {"id": "Uso episódico intenso — binge", "label": "Uso episódico intenso — binge"}, {"id": "Uso nocivo", "label": "Uso nocivo"}], "unique": true, "pick": "Escolha a carta-conceito"}, {"type": "match", "title": "Plantão no pronto-socorro", "sub": "2ª etapa", "color": "#1f8a9e", "word": "Paciente", "intro": "Vinte e um pacientes chegaram ao plantão. Leia o quadro de cada um e dê o diagnóstico mais provável, escolhendo na lista de 21 quadros. Cada quadro corresponde a um único paciente.", "items": [{"id": "A", "label": "A", "text": "Relaxamento ou euforia, risos imotivados, aumento do apetite e percepção de que o tempo passa mais lentamente. Podem ocorrer prejuízo da atenção, memória recente, julgamento, coordenação e tempo de reação. Achados físicos frequentes incluem hiperemia conjuntival, boca seca e taquicardia. O juízo de realidade permanece preservado."}, {"id": "B", "label": "B", "text": "Intensas alterações perceptivas, principalmente visuais, como cores mais vivas, formas que se movimentam, distorção do tamanho dos objetos e padrões geométricos. Ocorrem alteração da percepção do tempo, sinestesias, despersonalização e sensação de irrealidade. Podem acompanhar-se de midríase, taquicardia, hipertensão, tremor e sudorese. Ansiedade, pânico, paranoia e perda de realidade podem surgir."}, {"id": "C", "label": "C", "text": "Prejuízo persistente e acentuado da capacidade de registrar novas informações, associado a perda variável de memórias anteriores. A pessoa repete perguntas, esquece conversas recentes e não consegue aprender conteúdos novos, apesar de permanecer desperta e capaz de conversar. Pode preencher involuntariamente lacunas de memória com relatos falsos, sem intenção de mentir, além de apresentar apatia e pouca crítica sobre o déficit."}, {"id": "D", "label": "D", "text": "Desejo súbito, intenso e difícil de controlar de voltar a fumar ou utilizar o dispositivo habitual. Pode ser desencadeado por estresse, contato com outros usuários, café, refeições ou locais associados ao consumo. Produz inquietação, dificuldade de concentração e sensação de que somente o uso aliviará o desconforto."}, {"id": "E", "label": "E", "text": "Delírios, frequentemente persecutórios, alucinações, intensa desconfiança, comportamento desorganizado e perda do juízo de realidade, iniciados durante ou logo após o consumo. Os sintomas são mais intensos e duradouros que as alterações perceptivas habituais da intoxicação simples e podem persistir mesmo após a redução dos efeitos agudos."}, {"id": "F", "label": "F", "text": "Após interrupção de uso frequente e prolongado, surgem irritabilidade, ansiedade, inquietação, humor deprimido, dificuldade de concentração, insônia e sonhos intensos, associados a diminuição do apetite. Também podem ocorrer dor abdominal, tremores, sudorese, calafrios e cefaleia. O quadro costuma começar nos primeiros dias e melhorar progressivamente."}, {"id": "G", "label": "G", "text": "Após interrupção ou redução importante de uso crônico, surgem desatenção, desorientação, alteração flutuante da consciência, intensa agitação, tremor, insônia, sudorese profusa, febre, taquicardia e hipertensão. Podem ocorrer alucinações visuais ou táteis, frequentemente ameaçadoras. A presença de delirium e hiperatividade autonômica diferencia o quadro da alucinose."}, {"id": "H", "label": "H", "text": "Náuseas, vômitos, dor abdominal, salivação aumentada, tontura, cefaleia, sudorese, tremor e agitação após exposição aguda, especialmente pela ingestão de líquido concentrado ou uso excessivo de dispositivos. Inicialmente pode haver taquicardia e hipertensão. Em casos graves surgem fraqueza, confusão, bradicardia, hipotensão, convulsões e insuficiência respiratória."}, {"id": "I", "label": "I", "text": "Instalação aguda de confusão, desorientação, apatia ou sonolência, acompanhada de marcha instável e alterações oculares, como nistagmo, visão dupla, dificuldade de movimentar os olhos ou paralisia do olhar. Ocorre especialmente em pessoas desnutridas ou com alimentação muito precária. A tríade completa pode estar ausente."}, {"id": "J", "label": "J", "text": "Após interrupção ou redução do uso regular, surgem midríase, lacrimejamento, rinorreia, bocejos repetidos, sudorese, piloereção, dores musculares, inquietação e insônia. Posteriormente podem aparecer cólicas abdominais, náuseas, vômitos, diarreia, taquicardia e hipertensão. É muito desconfortável, mas geralmente não causa convulsões ou delirium."}, {"id": "K", "label": "K", "text": "Ansiedade intensa, crise de pânico, paranoia, desorganização, alterações perceptivas e possível perda transitória do juízo de realidade. Há prejuízo importante da atenção, memória, julgamento e coordenação, associado a taquicardia, hiperemia conjuntival e boca seca. Produtos ingeridos podem produzir início tardio, efeito prolongado e consumo adicional antes do aparecimento dos sintomas; crianças podem apresentar sonolência intensa e depressão do sistema nervoso central."}, {"id": "L", "label": "L", "text": "Euforia, aumento de energia, hipervigilância, agitação, fala acelerada, ansiedade ou paranoia, acompanhados de midríase, taquicardia, hipertensão, sudorese e hipertermia. Casos graves podem apresentar dor torácica, arritmia, convulsões, AVC, delirium agitado ou colapso cardiovascular. Pode haver lesão nasal quando um pó é aspirado."}, {"id": "M", "label": "M", "text": "Após interrupção ou redução abrupta do consumo habitual, surge cefaleia geralmente intensa, acompanhada de fadiga, sonolência, redução da energia e do estado de alerta, dificuldade de concentração, irritabilidade e humor deprimido. Podem ocorrer náuseas, dores musculares e sensação semelhante a um quadro gripal. O início costuma ocorrer em 12 a 24 horas."}, {"id": "N", "label": "N", "text": "Miose intensa, sonolência ou coma e redução da frequência e profundidade respiratórias. Podem ocorrer fala arrastada, diminuição dos ruídos intestinais, pele fria, bradicardia, hipotensão, cianose e perda de reflexos de proteção das vias aéreas. A depressão respiratória é o achado mais importante e determina o risco de morte."}, {"id": "O", "label": "O", "text": "Restrição do crescimento antes ou depois do nascimento, microcefalia e alterações faciais características, como fissuras palpebrais curtas, filtro nasal pouco definido e lábio superior fino. Associam-se atraso do desenvolvimento, dificuldades de aprendizagem, prejuízo de atenção, memória e funções executivas, impulsividade, dificuldade de compreender consequências e problemas de adaptação social."}, {"id": "P", "label": "P", "text": "Desinibição, euforia ou labilidade emocional, prejuízo do julgamento e comportamento social inadequado, seguidos de fala arrastada, marcha instável, falta de coordenação, nistagmo, lentificação, prejuízo de atenção e falhas de memória. Náuseas, vômitos e sonolência podem ocorrer, mas sem coma ou depressão respiratória no quadro não grave."}, {"id": "Q", "label": "Q", "text": "Rebaixamento acentuado do nível de consciência, podendo evoluir para estupor ou coma, associado a fala incompreensível, incapacidade de permanecer em pé, vômitos, perda dos reflexos de proteção das vias aéreas, hipoventilação, hipotensão e hipotermia. Há risco de broncoaspiração, hipoglicemia, trauma e morte."}, {"id": "R", "label": "R", "text": "Após interrupção de um período de uso intenso, surgem disforia ou humor deprimido, fadiga acentuada, redução da energia, anedonia e aumento do apetite. São frequentes sonhos vívidos, hipersonia ou insônia e lentificação ou agitação psicomotora. Pode haver desejo intenso de voltar a usar, depressão grave e risco de comportamento suicida, sem hiperatividade autonômica importante."}, {"id": "S", "label": "S", "text": "Uso muito frequente e prolongado, seguido de episódios recorrentes de náuseas intensas, vômitos repetidos e dor abdominal. Os episódios surgem ciclicamente, podem causar desidratação e alterações eletrolíticas e apresentam alívio temporário característico com banhos ou duchas muito quentes. O quadro desaparece de forma sustentada somente após a interrupção do uso."}, {"id": "T", "label": "T", "text": "Após consumo elevado de café, energéticos, pré-treinos ou comprimidos estimulantes, surgem nervosismo, inquietação, tremor fino, palpitações, taquicardia, sudorese, tensão, dificuldade de concentração e insônia. Doses maiores podem provocar náuseas, agitação e crises de pânico. A relação temporal com o consumo é fundamental."}, {"id": "U", "label": "U", "text": "Alucinações vívidas, mais frequentemente auditivas e de conteúdo ameaçador ou acusatório, iniciadas após interrupção ou redução do uso habitual. Apesar das experiências perceptivas, a pessoa permanece desperta, atenta e geralmente orientada, sem a flutuação da consciência típica do delirium. Pode haver ansiedade intensa e comportamento defensivo."}], "options": [{"id": "1", "label": "1. Síndrome de hiperêmese canabinoide"}, {"id": "2", "label": "2. Intoxicação alcoólica grave"}, {"id": "3", "label": "3. Fissura por nicotina"}, {"id": "4", "label": "4. Psicose induzida por cannabis"}, {"id": "5", "label": "5. Encefalopatia de Wernicke"}, {"id": "6", "label": "6. Abstinência de opioides"}, {"id": "7", "label": "7. Ansiedade induzida por cafeína"}, {"id": "8", "label": "8. Intoxicação por cocaína"}, {"id": "9", "label": "9. Síndrome alcoólica fetal"}, {"id": "10", "label": "10. Efeitos agudos da cannabis"}, {"id": "11", "label": "11. Delirium tremens"}, {"id": "12", "label": "12. Intoxicação por nicotina"}, {"id": "13", "label": "13. Síndrome de Korsakoff"}, {"id": "14", "label": "14. Intoxicação por alucinógenos"}, {"id": "15", "label": "15. Abstinência de cannabis"}, {"id": "16", "label": "16. Alucinose alcoólica"}, {"id": "17", "label": "17. Intoxicação por opioides"}, {"id": "18", "label": "18. Abstinência de cafeína"}, {"id": "19", "label": "19. Intoxicação alcoólica"}, {"id": "20", "label": "20. Abstinência de estimulantes"}, {"id": "21", "label": "21. Intoxicação por cannabis em altas doses"}], "unique": true, "pick": "Escolha o diagnóstico"}]}},
+ {id:'atividade-4', n:4, status:'aberta', type:'caso', kicker:'Caso clínico',
+  title:'Plantão na UPA: abstinência alcoólica',
+  topic:'Jogo de decisões clínicas: o caso de Antônio, com síndrome de abstinência alcoólica',
+  data:''},
+ {id:'atividade-5', n:5, status:'aberta', type:'pistas', kicker:'Clínico antes do psiquiátrico',
+  title:'Caça-pistas clínicas',
+  topic:'Doze casos com sintomas psiquiátricos e causa orgânica: marque as pistas que levam a investigar uma condição clínica',
+  data:''}
+];
+/* ========================================== */
+const ACTIVITIES=ACTIVITIES_ALL.filter(a=>a.id==='atividade-3');
+
+const app=document.getElementById('app'), pr=document.getElementById('print');
+const dlg=document.getElementById('dlg'), dlgBody=document.getElementById('dlgBody');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let A=null, S=null, sel=null, tab='C';
+
+function home(){
+ A=null; document.title='Atividades de Saúde Mental';
+ app.innerHTML=`<div class="wrap">
+  <div class="eyebrow">${esc(CTX)}</div>
+  <h1>Atividades de raciocínio diagnóstico</h1>
+  <p class="lead">Escolha a atividade indicada pela professora. Cada uma abre uma tabela para você completar com as fichas, salvar e enviar em PDF pelo Canvas.</p>
+  <div class="grid5">${ACTIVITIES.map(a=>a.status==='aberta'
+   ?`<a class="act" href="#${a.id}"><div class="chips"><i></i><i></i><i></i><i></i></div><span class="num">${a.n}</span><h3>${esc(a.title)}</h3><p>${esc(a.topic)}</p><span class="tag">Abrir atividade →</span></a>`
+   :`<div class="act off" aria-disabled="true"><span class="num">${a.n}</span><h3>${esc(a.title)}</h3><p>${esc(a.topic)}</p><span class="tag">Em breve</span></div>`).join('')}</div>
+  <ol class="how">
+   <li><b>Abra a atividade</b> e escreva o nome de quem participou.</li>
+   <li><b>Coloque cada ficha</b> na célula certa da tabela. Seu progresso fica salvo neste navegador.</li>
+   <li><b>Gere o PDF</b> e escolha “Salvar como PDF” na janela de impressão.</li>
+   <li><b>Envie o PDF</b> na tarefa correspondente do Canvas.</li>
+  </ol></div>`;
+}
+
+const key=()=>(A.type==='trilha'?'sm2-':'sm-')+A.id;
+const rowsOf=a=>a.groups.flatMap(g=>g.rows);
+const typeOf=c=>c.replace(/\d+/,'');
+const used=()=>new Set(Object.values(S.place));
+let wasDone=true;
+function isDone(){ if(!A)return false;
+ if(A.type==='trilha')return counts().every(x=>x.d===x.t);
+ if(A.type==='caso')return S.phase==='end';
+ if(A.type==='pistas')return Object.keys(S.done||{}).length===PC.length;
+ return Object.keys(S.place).length===rowsOf(A).length*A.cols.length }
+const save=()=>{S.t=Date.now();store.set(key(),S);status();
+ const d=isDone(); if(d&&!wasDone)setTimeout(donePrompt,motionOK()?1100:300); wasDone=d};
+function donePrompt(){
+ if(dlg.open)dlg.close();
+ dlgBody.innerHTML=`<h2>Atividade concluída!</h2><p style="margin:0">Agora gere o PDF com as suas respostas e envie na tarefa do Canvas. A atividade só conta como entregue depois que o PDF for enviado.</p>
+ <div class="row"><button class="btn" id="dn">Revisar antes</button><button class="btn pri" id="dy">Gerar PDF agora</button></div>`;
+ document.getElementById('dn').onclick=()=>dlg.close();
+ document.getElementById('dy').onclick=()=>{dlg.close(); A.type==='trilha'?askPrintTrilha():A.type==='caso'?askPrintCaso():A.type==='pistas'?askPrintPistas():askPrint()};
+ openDlg();
+}
+
+function activity(a){
+ A=a; sel=null; tab='C'; document.title=a.title+' · Saúde Mental';
+ S=store.get(key())||{names:'',turma:'',place:{},notes:''};
+ if(!S.place)S.place={};
+ wasDone=isDone();
+ app.innerHTML=`<div class="wrap">
+  <a class="back" href="#">← Todas as atividades</a>
+  <div class="top"><div><div class="eyebrow">Atividade ${a.n} · ${esc(CTX)}</div><h1>${esc(a.title)}</h1><p class="lead">${esc(a.topic)}</p></div></div>
+  <div class="ids">
+   <label class="f">Nome(s) de quem fez a atividade<input id="names" autocomplete="name" placeholder="Nome completo de cada integrante"></label>
+   <label class="f">Turma / grupo<input id="turma" placeholder="Ex.: 3º período, grupo 2"></label>
+  </div>
+  <div class="instr">
+   <h2 class="ih">Objetivo</h2>
+   <p>Esta atividade consiste em diferenciar os <b>transtornos de sintomas somáticos e relacionados</b> e os <b>transtornos dissociativos</b>. Para cada transtorno contemplado nestes capítulos, você vai relacionar quatro informações: <b>uma característica</b>, <b>um exemplo</b>, <b>um achado que o diferencia dos outros</b> e <b>o que é mais importante investigar</b>.</p>
+   <h2 class="ih">Como a tabela funciona</h2>
+   <ul>
+    <li>Cada <b>linha</b> é um transtorno, e cada <b>coluna</b> é um tipo de informação.</li>
+    <li>As fichas têm uma letra que indica a coluna delas: <b>C</b> = característica, <b>E</b> = exemplo, <b>P</b> = diferencial e <b>I</b> = o que investigar. Uma ficha só entra na coluna da sua letra.</li>
+    <li>As fichas ficam no quadro <b>“Fichas”</b>, ao lado da tabela (no celular, abaixo dela). Use as abas do quadro para ver cada tipo de ficha.</li>
+   </ul>
+   <h2 class="ih">Passo a passo</h2>
+   <ol>
+    <li><b>Escreva seu nome</b> (e o dos colegas, se for em grupo) e a turma nos campos acima. O nome sai no PDF.</li>
+    <li><b>Leia a ficha</b> e decida a que transtorno ela pertence.</li>
+    <li><b>Coloque a ficha na célula</b> de um destes jeitos:
+     <ul>
+      <li>clique na ficha (ela fica destacada) e depois clique na célula da tabela; ou</li>
+      <li>no computador, arraste a ficha até a célula; ou</li>
+      <li>clique numa célula vazia: abre uma lista com as fichas daquele tipo, e é só escolher.</li>
+     </ul></li>
+    <li><b>Errou ou mudou de ideia?</b> Clique na ficha que já está na tabela: ela volta para o quadro de fichas e a célula fica vazia de novo.</li>
+    <li><b>Atenção às intrusas:</b> são 32 fichas para 28 células. Quatro fichas não pertencem a nenhum transtorno e devem sobrar. Se quiser, explique no campo no fim da página por que elas não se encaixam.</li>
+    <li><b>Ao terminar</b>, clique em <b>“Gerar PDF para enviar”</b>. Na janela que abrir, escolha <b>“Salvar como PDF”</b> como destino e salve. Depois anexe o arquivo na tarefa do Canvas.</li>
+   </ol>
+   <p class="tip">Seu progresso é salvo automaticamente <b>neste navegador</b>. Se fechar a página, é só abrir de novo no mesmo computador e navegador para continuar de onde parou. A barra no fim da página mostra quantas células já foram preenchidas.</p>
+   <div class="legend">${a.cols.map(c=>`<span class="${c.k}" style="--c:var(--${c.k})">${c.k} = ${esc(c.label)}</span>`).join('')}</div>
+  </div>
+  <div class="stage">
+   <div class="board" id="board"></div>
+   <aside class="bank" aria-label="Fichas disponíveis"><header><h2>Fichas</h2></header><div class="tabs" id="tabs"></div><div class="cards" id="cards"></div></aside>
+  </div>
+  <div class="bottom">
+   <label class="f">Fichas que sobraram: por que não se encaixam? (opcional)<textarea id="notes" rows="4"></textarea></label>
+   <div class="bar">
+    <button class="btn pri" id="pdf">Gerar PDF para enviar</button>
+    <button class="btn" id="reset">Recomeçar</button>
+    <div class="prog" aria-hidden="true"><i id="pbar"></i></div><span class="status" id="st"></span>
+   </div>
+  </div></div>`;
+ const n=document.getElementById('names'),t=document.getElementById('turma'),no=document.getElementById('notes');
+ n.value=S.names;t.value=S.turma||TURMA;if(!S.turma&&TURMA){S.turma=TURMA}no.value=S.notes||'';
+ n.oninput=()=>{S.names=n.value;save()};t.oninput=()=>{S.turma=t.value;save()};no.oninput=()=>{S.notes=no.value;save()};
+ document.getElementById('pdf').onclick=askPrint;
+ document.getElementById('reset').onclick=askReset;
+ draw();
+}
+
+function draw(){drawBoard();drawBank();status()}
+
+function drawBoard(){
+ const a=A; let i=0, h=`<div class="bh"><div>Transtorno</div>${a.cols.map(c=>`<div>${esc(c.label)} (${c.k})</div>`).join('')}</div>`;
+ for(const g of a.groups){
+  h+=`<div class="grp">${esc(g.label)}</div>`;
+  for(const r of g.rows){
+   h+=`<div class="br"><div class="rn">${esc(r)}</div>`+a.cols.map(c=>{
+    const id=i+'-'+c.k, code=S.place[id];
+    const hint=sel&&typeOf(sel)===c.k&&!code?' hint':'';
+    return code
+     ?`<button class="slot full ${c.k}" data-s="${id}" aria-label="${esc(r)}, ${esc(c.label)}: ficha ${code}. Toque para retirar."><span class="lb">${esc(c.label)}</span><span class="code">${code}</span><span class="tx">${esc(a.cards[code])}</span><span class="x">Toque para retirar</span></button>`
+     :`<button class="slot ${c.k}${hint}" data-s="${id}" aria-label="${esc(r)}, ${esc(c.label)}: vazia"><span class="lb">${esc(c.label)}</span>${hint?'Colocar '+sel+' aqui':'Vazia'}</button>`;
+   }).join('')+`</div>`; i++;
+  }
+ }
+ const b=document.getElementById('board'); b.innerHTML=h;
+ b.querySelectorAll('.slot').forEach(s=>{
+  s.onclick=()=>slotClick(s.dataset.s);
+  s.ondragover=e=>{if(typeOf(dragCode||'')===s.dataset.s.split('-')[1]){e.preventDefault();s.classList.add('hint')}};
+  s.ondragleave=()=>s.classList.remove('hint');
+  s.ondrop=e=>{e.preventDefault();if(dragCode)place(s.dataset.s,dragCode)};
+ });
+}
+
+let dragCode=null;
+function cardHtml(code,extra=''){return `<button class="card ${typeOf(code)}${sel===code?' sel':''}" draggable="true" data-c="${code}" ${extra}><span class="code">${code}</span>${esc(A.cards[code])}</button>`}
+
+function drawBank(){
+ const u=used(), all=Object.keys(A.cards);
+ document.getElementById('tabs').innerHTML=A.cols.map(c=>{
+  const left=all.filter(k=>typeOf(k)===c.k&&!u.has(k)).length;
+  return `<button class="tab ${c.k}" aria-pressed="${tab===c.k}" data-t="${c.k}">${esc(c.label)} · ${left}</button>`}).join('');
+ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;drawBank()});
+ const list=all.filter(k=>typeOf(k)===tab&&!u.has(k));
+ const cs=document.getElementById('cards');
+ cs.innerHTML=list.length?list.map(k=>cardHtml(k)).join(''):'<p class="empty">Todas as fichas deste tipo estão na tabela.</p>';
+ cs.querySelectorAll('.card').forEach(c=>{
+  c.onclick=()=>{sel=sel===c.dataset.c?null:c.dataset.c;draw()};
+  c.ondragstart=e=>{dragCode=c.dataset.c;try{e.dataTransfer.setData('text/plain',dragCode)}catch(_){}};
+  c.ondragend=()=>{dragCode=null;document.querySelectorAll('.slot.hint').forEach(s=>s.classList.remove('hint'))};
+ });
+}
+
+function place(slot,code){
+ const col=slot.split('-')[1];
+ if(typeOf(code)!==col)return;
+ for(const k in S.place)if(S.place[k]===code)delete S.place[k];
+ S.place[slot]=code; sel=null; dragCode=null; save(); draw();
+}
+
+function slotClick(slot){
+ const col=slot.split('-')[1];
+ if(S.place[slot]){delete S.place[slot];save();draw();return}
+ if(sel&&typeOf(sel)===col){place(slot,sel);return}
+ const u=used(), opts=Object.keys(A.cards).filter(k=>typeOf(k)===col&&!u.has(k));
+ const r=rowsOf(A)[+slot.split('-')[0]], c=A.cols.find(x=>x.k===col);
+ dlgBody.innerHTML=`<h2>${esc(c.label)}</h2><p class="status" style="margin:0">${esc(r)}</p>
+  <div class="cards">${opts.length?opts.map(k=>cardHtml(k)).join(''):'<p class="empty">Não há fichas livres deste tipo.</p>'}</div>
+  <div class="row"><button class="btn" id="dx">Cancelar</button></div>`;
+ dlgBody.querySelectorAll('.card').forEach(b=>b.onclick=()=>{dlg.close();place(slot,b.dataset.c)});
+ document.getElementById('dx').onclick=()=>dlg.close();
+ openDlg();
+}
+function openDlg(){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+
+function statusTable(){
+ const total=rowsOf(A).length*A.cols.length, n=Object.keys(S.place).length;
+ const st=document.getElementById('st'), pb=document.getElementById('pbar');
+ if(pb)pb.style.width=(100*n/total)+'%';
+ if(st)st.textContent=`${n} de ${total} células preenchidas`+(S.t?' · salvo neste navegador':'');
+}
+
+function askReset(){
+ dlgBody.innerHTML=`<h2>Recomeçar a atividade?</h2><p style="margin:0">Todas as fichas voltam para o monte. Os nomes e a turma continuam preenchidos.</p>
+ <div class="row"><button class="btn" id="dn">Cancelar</button><button class="btn pri" id="dy">Recomeçar</button></div>`;
+ document.getElementById('dn').onclick=()=>dlg.close();
+ document.getElementById('dy').onclick=()=>{S.place={};S.notes='';dlg.close();save();activity(A)};
+ openDlg();
+}
+
+function askPrint(){
+ const total=rowsOf(A).length*A.cols.length, n=Object.keys(S.place).length, msgs=[];
+ if(!S.names.trim())msgs.push('Escreva o nome de quem fez a atividade — ele aparece no PDF.');
+ if(n<total)msgs.push(`Ainda há ${total-n} célula(s) vazia(s).`);
+ if(!msgs.length){doPrint();return}
+ dlgBody.innerHTML=`<h2>Antes de gerar o PDF</h2>${msgs.map(m=>`<p style="margin:0">${esc(m)}</p>`).join('')}
+ <div class="row"><button class="btn" id="dn">Voltar e completar</button>${S.names.trim()?'<button class="btn pri" id="dy">Gerar assim mesmo</button>':''}</div>`;
+ document.getElementById('dn').onclick=()=>{dlg.close();if(!S.names.trim())document.getElementById('names').focus()};
+ const y=document.getElementById('dy'); if(y)y.onclick=()=>{dlg.close();doPrint()};
+ openDlg();
+}
+
+function doPrint(){
+ const a=A, u=used(), left=Object.keys(a.cards).filter(k=>!u.has(k));
+ const d=new Date(), dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ let i=0, rows='';
+ for(const g of a.groups){
+  rows+=`<tr class="g"><td colspan="${a.cols.length+1}">${esc(g.label)}</td></tr>`;
+  for(const r of g.rows){
+   rows+=`<tr><td><b>${esc(r)}</b></td>`+a.cols.map(c=>{const code=S.place[i+'-'+c.k];
+    return code?`<td><b>${code}</b>${esc(a.cards[code])}</td>`:'<td class="blank">em branco</td>'}).join('')+'</tr>'; i++;
+  }
+ }
+ pr.innerHTML=`<h1>${esc(CTX)} · Atividade ${a.n}: ${esc(a.title)}</h1>
+  <div class="meta"><b>Nome(s):</b> ${esc(S.names)||'—'} &nbsp; | &nbsp; <b>Turma / grupo:</b> ${esc(S.turma)||'—'} &nbsp; | &nbsp; <b>Gerado em:</b> ${dt}</div>
+  <table><colgroup><col style="width:15%">${a.cols.map(()=>'<col>').join('')}</colgroup>
+  <thead><tr><th>Transtorno</th>${a.cols.map(c=>`<th>${esc(c.label)} (${c.k})</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+  <div class="sec"><b>Fichas que sobraram:</b> ${left.length?left.join(', '):'nenhuma'}</div>
+  ${S.notes&&S.notes.trim()?`<div class="sec"><b>Por que não se encaixam:</b><br>${esc(S.notes).replace(/\n/g,'<br>')}</div>`:''}`;
+ try{window.print()}catch(e){}
+ setTimeout(()=>{
+  dlgBody.innerHTML=`<h2>Salvar em PDF</h2><p style="margin:0">Na janela de impressão, escolha <b>“Salvar como PDF”</b> como destino e salve. Depois anexe o arquivo na tarefa do Canvas.</p>
+  <p class="status" style="margin:0">Se a janela não abriu, use Ctrl+P (Windows) ou ⌘+P (Mac). No celular, use “Compartilhar” → “Imprimir”.</p>
+  <div class="row"><button class="btn pri" id="dok">Entendi</button></div>`;
+  document.getElementById('dok').onclick=()=>dlg.close(); openDlg();
+ },400);
+}
+
+/* ================= TRILHA (atividades lúdicas) =================
+   Cada atividade do tipo "trilha" tem data.stops: paradas dos tipos
+   deck (cartões em caixas), match (pares, uma escolha por item) e tf (verdadeiro ou falso). */
+const motionOK=()=>!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nums=o=>Object.keys(o).map(Number).sort((a,b)=>a-b);
+const STP=()=>A.data.stops;
+const ans=i=>(S.a[i]=S.a[i]||{});
+function totalOf(st){return st.type==='deck'?Object.keys(st.cards).length:st.type==='match'?st.items.length:st.groups.reduce((s,g)=>s+g.items.length,0)}
+function counts(){return STP().map((st,i)=>({d:Object.keys(ans(i)).length,t:totalOf(st)}))}
+
+function trilha(a){
+ A=a; document.title=a.title+' · Saúde Mental';
+ S=store.get(key())||{};
+ S={names:'',turma:'',a:{},p:{},stop:0,...S}; if(!S.a)S.a={}; if(!S.p)S.p={};
+ wasDone=isDone();
+ app.innerHTML=`<div class="wrap tri">
+  <a class="back" href="#">← Todas as atividades</a>
+  <div class="eyebrow">Atividade ${a.n} · ${esc(CTX)}${a.kicker?' · '+esc(a.kicker):''}</div>
+  <h1>${esc(a.title)}</h1>
+  <p class="lead">${esc(a.lead||'')} Seu progresso fica salvo neste navegador. <b>Ao terminar, gere o PDF e envie na tarefa do Canvas.</b></p>
+  <div class="ids">
+   <label class="f">Nome(s) de quem fez a atividade<input id="names" autocomplete="name" placeholder="Nome completo de cada integrante"></label>
+   <label class="f">Turma / grupo<input id="turma" placeholder="Ex.: 5º período, grupo 2"></label>
+  </div>
+  <nav class="trail" aria-label="Paradas da trilha"><div id="trailFig"></div><div class="stops" id="stops"></div></nav>
+  <div id="stage"></div></div>`;
+ const n=document.getElementById('names'),t=document.getElementById('turma');
+ n.value=S.names;t.value=S.turma||TURMA;if(!S.turma&&TURMA){S.turma=TURMA}
+ n.oninput=()=>{S.names=n.value;save()};t.oninput=()=>{S.turma=t.value;save()};
+ drawStop();
+}
+function status(){ if(A&&A.type==='trilha'){drawTrail();return} if(A&&(A.type==='caso'||A.type==='pistas'))return; statusTable() }
+
+function drawTrail(){
+ const el=document.getElementById('trailFig'); if(!el)return;
+ const stops=[...STP().map(s=>({t:s.title,s:s.sub,k:s.color})),{t:'Linha de chegada',s:'Gerar PDF',k:'#7a4fc4'}];
+ const c=counts(), N=stops.length, fr=[...c.map(x=>x.d/x.t), c.every(x=>x.d===x.t)?1:0];
+ const W=1000, xs=stops.map((_,i)=>90+i*(820/(N-1))), ys=stops.map((_,i)=>i%2?66:56);
+ let d=`M40 64`; xs.forEach((x,i)=>{d+=` S ${x-70} ${i%2?14:110}, ${x} ${ys[i]}`}); d+=` S 990 60, 990 60`;
+ let p=`<svg viewBox="0 0 ${W} 112" role="img" aria-label="Progresso na trilha"><path d="${d}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 22"/>`;
+ xs.forEach((x,i)=>{const y=ys[i], f=fr[i], col=stops[i].k, on=S.stop===i, r=on?30:25, last=i===N-1;
+  p+=`<g><circle cx="${x}" cy="${y+6}" r="${r}" fill="#000" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f>=1?col:'var(--bg)'}" stroke="${col}" stroke-width="5"/>`;
+  if(!last&&f>0&&f<1){const a=2*Math.PI*f, R=r+9, x2=x+R*Math.sin(a), y2=y-R*Math.cos(a);
+   p+=`<path d="M${x} ${y-R} A ${R} ${R} 0 ${f>.5?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`}
+  p+=!last?`<text x="${x}" y="${y+7}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="600" fill="${f>=1?'#fff':col}">${f>=1?'✓':i+1}</text>`
+   :`<path d="M${x-8} ${y+12} V ${y-14} L ${x+12} ${y-8} L ${x-8} ${y-2}" fill="${f>=1?'#fff':col}" stroke="${f>=1?'#fff':col}" stroke-width="3" stroke-linejoin="round"/>`;
+  p+='</g>'});
+ el.innerHTML=p+'</svg>';
+ const sb=document.getElementById('stops'); sb.style.setProperty('--n',N);
+ sb.innerHTML=stops.map((s,i)=>`<button class="stop" data-i="${i}" aria-current="${S.stop===i}">${esc(s.t)}<small>${i<N-1?`${c[i].d}/${c[i].t} · `:''}${esc(s.s)}</small></button>`).join('');
+ sb.querySelectorAll('.stop').forEach(b=>b.onclick=()=>{S.stop=+b.dataset.i;save();drawStop();document.getElementById('stage').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'auto'})});
+}
+
+function drawStop(){
+ document.onkeydown=null; drawTrail();
+ const el=document.getElementById('stage'), stops=STP();
+ if(S.stop>=stops.length){el.style.setProperty('--k','#7a4fc4');finishView(el);return}
+ const st=stops[S.stop]; el.style.setProperty('--k',st.color);
+ ({deck:deckView,match:matchView,tf:tfView})[st.type](el,st,S.stop);
+}
+function nextBtn(i,done,total){ if(done<total)return '';
+ const last=i===STP().length-1;
+ return `<div class="bar" style="margin-top:20px"><button class="btn pri" id="go">Parada concluída! ${last?'Ir para a linha de chegada':'Seguir para a próxima'} →</button></div>`}
+function bindNext(){const g=document.getElementById('go'); if(g)g.onclick=()=>{S.stop++;save();drawStop();window.scrollTo(0,document.querySelector('.trail').offsetTop-10)}}
+function head(st,i,extra=''){return `<div class="sthead"><div><span class="pill">Parada ${i+1} · ${esc(st.sub)}</span><h2 style="margin-top:8px">${esc(st.title)}</h2><p>${esc(st.intro)}</p></div>${extra}</div>`}
+function fly(after){const pc=document.getElementById('pc'); if(motionOK()&&pc){pc.classList.add('fly');setTimeout(after,220)}else after()}
+
+function deckView(el,cfg,si){
+ const all=nums(cfg.cards), A2=ans(si);
+ let pos=Math.min(S.p[si]||0,all.length-1);
+ const n=all[pos], cur=A2[n], bx=cfg.boxes.find(b=>b.k===cur), done=Object.keys(A2).length;
+ el.innerHTML=head(cfg,si)+`<div class="deck">
+  <div class="table">
+   <div class="pc${cfg.big?' big':''}" id="pc"><span class="no">${cfg.word} ${n}</span>${bx?`<span class="in" style="--bc:${bx.c}">Na caixa: ${esc(bx.label)}</span>`:''}${esc(cfg.cards[n])}</div>
+   <div class="nav2"><button class="btn" id="prev" ${pos===0?'disabled':''}>← Anterior</button>
+    <span class="status">${cfg.word} ${pos+1} de ${all.length} · ${done} classificados</span>
+    <button class="btn" id="next" ${pos===all.length-1?'disabled':''}>Próximo →</button></div>
+  </div>
+  <div><div class="boxes" role="group" aria-label="Caixas">${cfg.boxes.map((b,i)=>{const c=Object.values(A2).filter(v=>v===b.k).length;
+    return `<button class="bx${cur===b.k?' on':''}" style="--bc:${b.c}" data-k="${b.k}"><b>${esc(b.label)}</b><span>${esc(b.full)}</span><em>${c}</em><kbd>tecla ${i+1}</kbd></button>`}).join('')}</div>
+   <div class="bins">${cfg.boxes.map(b=>{const ns=all.filter(x=>A2[x]===b.k);
+    return `<div class="bin" style="--bc:${b.c}"><b>${esc(b.label)}</b>${ns.length?ns.map(x=>`<button class="chip${x===n?' cur':''}" data-n="${x}" aria-label="Ver ${esc(cfg.word.toLowerCase())} ${x}">${x}</button>`).join(''):'<span class="status">vazia</span>'}</div>`}).join('')}
+    ${done<all.length?`<div class="bin" style="--bc:var(--mute)"><b>Ainda na mesa</b>${all.filter(x=>!A2[x]).map(x=>`<button class="chip${x===n?' cur':''}" data-n="${x}">${x}</button>`).join('')}</div>`:''}</div>
+  </div></div>`+nextBtn(si,done,all.length);
+ const go=p=>{S.p[si]=p;save();deckView(el,cfg,si)};
+ document.getElementById('prev').onclick=()=>go(pos-1);
+ document.getElementById('next').onclick=()=>go(pos+1);
+ el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>go(all.indexOf(+c.dataset.n)));
+ bindNext();
+ const drop=k=>{A2[n]=k; const after=Object.keys(A2).length;
+  let nx=all.findIndex((x,i)=>i>pos&&!A2[x]); if(nx<0)nx=all.findIndex(x=>!A2[x]); if(nx<0)nx=pos;
+  fly(()=>{S.p[si]=nx;save();deckView(el,cfg,si);if(after===all.length&&done<all.length)party()})};
+ el.querySelectorAll('.bx').forEach(b=>b.onclick=()=>drop(b.dataset.k));
+ document.onkeydown=e=>{ if(!document.getElementById('pc')||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||dlg.open)return;
+  const i=+e.key-1; if(i>=0&&i<cfg.boxes.length)drop(cfg.boxes[i].k);
+  else if(e.key==='ArrowRight'&&pos<all.length-1)go(pos+1); else if(e.key==='ArrowLeft'&&pos>0)go(pos-1)};
+}
+
+function matchView(el,cfg,si){
+ const A2=ans(si), items=cfg.items;
+ let pos=Math.min(S.p[si]||0,items.length-1);
+ const it=items[pos], cur=A2[it.id], done=Object.keys(A2).length;
+ const owner={}; for(const k in A2)owner[A2[k]]=k;
+ const optLabel=id=>(cfg.options.find(o=>o.id===id)||{}).label||id;
+ el.innerHTML=head(cfg,si)+`<div class="deck">
+  <div class="table">
+   <div class="pc" id="pc"><span class="no">${esc(cfg.word)} ${esc(it.label)}</span>${cur?`<span class="in" style="--bc:var(--k)">${esc(optLabel(cur))}</span>`:''}${esc(it.text)}</div>
+   <div class="nav2"><button class="btn" id="prev" ${pos===0?'disabled':''}>← Anterior</button>
+    <span class="status">${esc(cfg.word)} ${pos+1} de ${items.length} · ${done} respondidos</span>
+    <button class="btn" id="next" ${pos===items.length-1?'disabled':''}>Próximo →</button></div>
+   <div class="bin" style="--bc:var(--k)"><b>${esc(cfg.word)}s</b>${items.map((x,i)=>`<button class="chip${i===pos?' cur':''}${A2[x.id]?' ok':''}" data-i="${i}" aria-label="${esc(cfg.word)} ${esc(x.label)}${A2[x.id]?', respondido':''}">${esc(x.label)}</button>`).join('')}</div>
+  </div>
+  <div><h3 class="pickh">${esc(cfg.pick)}</h3>
+   <div class="opts" role="group" aria-label="${esc(cfg.pick)}">${cfg.options.map(o=>{const by=owner[o.id], mine=cur===o.id;
+    return `<button class="opt${mine?' on':''}${by&&!mine?' used':''}" data-o="${esc(o.id)}" aria-pressed="${mine}">${esc(o.label)}${by&&!mine?`<small>com ${esc(cfg.word.toLowerCase())} ${esc(items.find(x=>x.id===by).label)}</small>`:''}</button>`}).join('')}</div>
+   ${cur?'<button class="btn" id="clear" style="margin-top:12px">Desfazer esta resposta</button>':''}
+  </div></div>`+nextBtn(si,done,items.length);
+ const go=p=>{S.p[si]=p;save();matchView(el,cfg,si)};
+ document.getElementById('prev').onclick=()=>go(pos-1);
+ document.getElementById('next').onclick=()=>go(pos+1);
+ el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>go(+c.dataset.i));
+ const cl=document.getElementById('clear'); if(cl)cl.onclick=()=>{delete A2[it.id];save();matchView(el,cfg,si)};
+ bindNext();
+ const choose=o=>{
+  const prevOwner=owner[o];
+  const apply=()=>{ if(cfg.unique&&prevOwner&&prevOwner!==it.id)delete A2[prevOwner];
+   A2[it.id]=o; const after=Object.keys(A2).length;
+   let nx=items.findIndex((x,i)=>i>pos&&!A2[x.id]); if(nx<0)nx=items.findIndex(x=>!A2[x.id]); if(nx<0)nx=pos;
+   fly(()=>{S.p[si]=nx;save();matchView(el,cfg,si);if(after===items.length&&done<items.length)party()})};
+  if(cfg.unique&&prevOwner&&prevOwner!==it.id){
+   const pl=items.find(x=>x.id===prevOwner).label;
+   dlgBody.innerHTML=`<h2>Essa carta já está em uso</h2><p style="margin:0">“${esc(optLabel(o))}” está com ${esc(cfg.word.toLowerCase())} ${esc(pl)}. Cada uma é usada uma única vez. Quer mudar para ${esc(cfg.word.toLowerCase())} ${esc(it.label)}? ${esc(cfg.word)} ${esc(pl)} ficará sem resposta.</p>
+   <div class="row"><button class="btn" id="dn">Manter como está</button><button class="btn pri" id="dy">Mudar</button></div>`;
+   document.getElementById('dn').onclick=()=>dlg.close();
+   document.getElementById('dy').onclick=()=>{dlg.close();apply()};
+   openDlg(); return }
+  apply();
+ };
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b.dataset.o));
+ document.onkeydown=e=>{ if(!document.getElementById('pc')||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||dlg.open)return;
+  if(e.key==='ArrowRight'&&pos<items.length-1)go(pos+1); else if(e.key==='ArrowLeft'&&pos>0)go(pos-1)};
+}
+
+function tfView(el,cfg,si){
+ const A2=ans(si), t=totalOf(cfg), d=Object.keys(A2).length;
+ el.innerHTML=head(cfg,si,`<span class="status">${d} de ${t} respondidas</span>`)+
+ `<div class="tfg">${cfg.groups.map(g=>`<div class="tfc"><h3><i>${g.n}</i>${esc(g.title)}</h3>${g.items.map(it=>{const id=g.n+it.l,v=A2[id];
+   return `<div class="tfi"><b>${it.l}</b><span>${esc(it.text)}</span><span class="vf" role="group" aria-label="${g.n}${it.l}"><button class="v" data-id="${id}" data-v="V" aria-pressed="${v==='V'}">V</button><button class="f" data-id="${id}" data-v="F" aria-pressed="${v==='F'}">F</button></span></div>`}).join('')}</div>`).join('')}</div>`+nextBtn(si,d,t);
+ el.querySelectorAll('.vf button').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.id, before=Object.keys(A2).length;
+  if(A2[id]===b.dataset.v)delete A2[id]; else A2[id]=b.dataset.v;
+  save(); const y=window.scrollY; tfView(el,cfg,si); window.scrollTo(0,y);
+  if(Object.keys(A2).length===t&&before<t)party();
+ });
+ bindNext();
+}
+
+function finishView(el){
+ const c=counts(), all=c.every(x=>x.d===x.t), stops=STP();
+ el.innerHTML=`<div class="sthead"><div><span class="pill">Linha de chegada</span><h2 style="margin-top:8px">${all?'Trilha completa!':'Quase lá'}</h2><p>${all?'Confira os nomes e gere o PDF para enviar na tarefa do Canvas.':'Ainda há itens sem resposta. Você pode voltar às paradas ou gerar o PDF assim mesmo.'}</p></div></div>
+ <div class="finish"><div class="score">${stops.map((s,i)=>`<div style="--k:${s.color}"><span>${esc(s.title)}</span><span>${c[i].d}/${c[i].t}</span><span class="bar2"><i style="width:${100*c[i].d/c[i].t}%"></i></span></div>`).join('')}
+  <div class="bar"><button class="btn pri" id="pdf">Gerar PDF para enviar</button></div></div>
+  <div class="flag" aria-hidden="true"><svg viewBox="0 0 320 240"><ellipse cx="160" cy="222" rx="120" ry="12" fill="currentColor" opacity=".08"/><rect x="90" y="30" width="8" height="190" rx="4" fill="#5d5d63"/>
+   ${[0,1,2,3,4,5].map(r=>[0,1,2,3,4,5,6,7].map(q=>`<rect x="${98+q*20}" y="${34+r*18}" width="20" height="18" fill="${(r+q)%2?'#1d1d1f':'#fff'}" stroke="#1d1d1f" stroke-width="1"/>`).join('')).join('')}
+   ${stops.slice(0,4).map((s,i)=>[[40,200],[230,196],[265,150],[40,120]][i]).map((xy,i)=>`<circle cx="${xy[0]}" cy="${xy[1]}" r="16" fill="${stops[i].color}"/><circle cx="${xy[0]-5}" cy="${xy[1]-5}" r="5" fill="#fff" opacity=".5"/>`).join('')}</svg></div></div>`;
+ document.getElementById('pdf').onclick=askPrintTrilha;
+}
+
+function party(){
+ if(!motionOK())return;
+ const d=document.createElement('div');d.className='confetti';
+ const cols=['#2f6fd6','#d9651a','#2e8f57','#7a4fc4','#c2414b','#f2c230'];
+ d.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-delay:${Math.random()*.6}s;animation-duration:${1.4+Math.random()}s"></i>`).join('');
+ document.body.appendChild(d); setTimeout(()=>d.remove(),3200);
+}
+
+function askPrintTrilha(){
+ const c=counts(), miss=c.reduce((s,x)=>s+x.t-x.d,0), msgs=[];
+ if(!S.names.trim())msgs.push('Escreva o nome de quem fez a atividade (no topo da página) — ele aparece no PDF.');
+ if(miss)msgs.push(`Ainda há ${miss} item(ns) sem resposta.`);
+ if(!msgs.length){printTrilha();return}
+ dlgBody.innerHTML=`<h2>Antes de gerar o PDF</h2>${msgs.map(m=>`<p style="margin:0">${esc(m)}</p>`).join('')}
+ <div class="row"><button class="btn" id="dn">Voltar</button>${S.names.trim()?'<button class="btn pri" id="dy">Gerar assim mesmo</button>':''}</div>`;
+ document.getElementById('dn').onclick=()=>{dlg.close();if(!S.names.trim()){const n=document.getElementById('names');n.scrollIntoView();n.focus()}};
+ const y=document.getElementById('dy'); if(y)y.onclick=()=>{dlg.close();printTrilha()};
+ openDlg();
+}
+
+function printTrilha(){
+ const d=new Date(), dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ const sec=(st,i)=>{const A2=ans(i);
+  if(st.type==='deck'){const all=nums(st.cards), left=all.filter(x=>!A2[x]);
+   return `<table class="boxes-p"><tbody>${st.boxes.map(b=>{const ns=all.filter(x=>A2[x]===b.k);return `<tr><td><b>${esc(b.label)}</b>${b.label!==b.full?esc(b.full):''}</td><td>${ns.length?ns.map(x=>st.big?`${x}. ${esc(st.cards[x])}`:x).join(', '):'—'}</td></tr>`}).join('')}
+    ${left.length?`<tr><td><b>Sem resposta</b></td><td>${left.join(', ')}</td></tr>`:''}</tbody></table>`}
+  if(st.type==='match'){const lab=id=>(st.options.find(o=>o.id===id)||{}).label;
+   const half=Math.ceil(st.items.length/2), cols=[st.items.slice(0,half),st.items.slice(half)];
+   return `<table class="match-p"><thead><tr>${cols.map(()=>`<th style="width:12%">${esc(st.word)}</th><th>Resposta</th>`).join('')}</tr></thead><tbody>${cols[0].map((x,r)=>`<tr>${cols.map(col=>col[r]?`<td><b style="display:inline">${esc(col[r].label)}</b></td><td>${A2[col[r].id]?esc(lab(A2[col[r].id])):'<span class="blank">sem resposta</span>'}</td>`:'<td></td><td></td>').join('')}</tr>`).join('')}</tbody></table>`}
+  return `<table class="tfp"><thead><tr><th style="text-align:left">Tema</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>${st.groups.map(g=>`<tr><td style="text-align:left">${g.n}. ${esc(g.title)}</td>${g.items.map(it=>`<td><b style="display:inline">${A2[g.n+it.l]||'—'}</b></td>`).join('')}</tr>`).join('')}</tbody></table>`};
+ pr.innerHTML=`<h1>${esc(CTX)} · Atividade ${A.n}: ${esc(A.title)}</h1>
+  <div class="meta"><b>Nome(s):</b> ${esc(S.names)||'—'} &nbsp; | &nbsp; <b>Turma / grupo:</b> ${esc(S.turma)||'—'} &nbsp; | &nbsp; <b>Gerado em:</b> ${dt}</div>
+  ${STP().map((st,i)=>`<div class="sec"><h2 style="font-size:13pt;margin:10px 0 4px">${esc(st.sub)} · ${esc(st.title)}</h2>${sec(st,i)}</div>`).join('')}`;
+ try{window.print()}catch(e){}
+ setTimeout(()=>{
+  dlgBody.innerHTML=`<h2>Salvar em PDF</h2><p style="margin:0">Na janela de impressão, escolha <b>“Salvar como PDF”</b> como destino e salve. Depois anexe o arquivo na tarefa do Canvas.</p>
+  <p class="status" style="margin:0">Se a janela não abriu, use Ctrl+P (Windows) ou ⌘+P (Mac). No celular, use “Compartilhar” → “Imprimir”.</p>
+  <div class="row"><button class="btn pri" id="dok">Entendi</button></div>`;
+  document.getElementById('dok').onclick=()=>dlg.close(); openDlg();
+ },400);
+}
+
+/* ================= CASO CLÍNICO (jogo de decisões) ================= */
+const decodeCase=b=>JSON.parse(decodeURIComponent(escape(atob(b))));
+let CASE=null;
+const nowStr=()=>{const d=new Date();return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+function caso(a){
+ A=a; CASE=CASE||decodeCase(a.data); document.title=a.title+' · Saúde Mental';
+ S=store.get(key())||{};
+ S={names:'',turma:'',phase:'intro',step:0,pick:null,tried:{},log:[],start:'',end:'',...S};
+ wasDone=S.phase==='end';
+ app.innerHTML=`<div class="wrap cs">
+  <a class="back" href="#">← Todas as atividades</a>
+  <div class="eyebrow">Atividade ${a.n} · ${esc(CTX)} · ${esc(a.kicker)}</div>
+  <h1>${esc(a.title)}</h1>
+  <div class="ids">
+   <label class="f">Nome(s) de quem fez a atividade<input id="names" autocomplete="name" placeholder="Nome completo de cada integrante"></label>
+   <label class="f">Turma / grupo<input id="turma" placeholder="Ex.: 5º período, grupo 2"></label>
+  </div>
+  <div class="cgrid"><div id="scene"></div><aside class="mon" id="mon" aria-label="Monitor do paciente"></aside></div></div>`;
+ const n=document.getElementById('names'),t=document.getElementById('turma');
+ n.value=S.names;t.value=S.turma||TURMA;if(!S.turma&&TURMA){S.turma=TURMA}
+ n.oninput=()=>{S.names=n.value;save()};t.oninput=()=>{S.turma=t.value;save()};
+ scene();
+}
+function caseCiwa(){let c=null;CASE.steps.forEach((s,i)=>{const passed=i<S.step||(i===S.step&&S.phase==='good')||S.phase==='end';
+  if(s.ciwa!=null&&(i<=S.step||S.phase==='end'))c=s.ciwa; if(s.ciwa_after!=null&&passed)c=s.ciwa_after});return c}
+function monitor(){
+ const el=document.getElementById('mon'), p=CASE.patient, errs=S.log.filter(x=>!x.ok).length;
+ const showV=S.phase!=='intro'&&(S.step>=1||S.phase==='end'), ciwa=caseCiwa(), bad=S.phase==='bad', N=CASE.steps.length;
+ const doneN=S.phase==='end'?N:S.step+(S.phase==='good'?1:0);
+ el.innerHTML=`<div class="mh"><b>${esc(p.name)}</b><span>${esc(p.age)} · ${esc(p.place)}</span></div>
+  <div class="ecg${bad?' alarm':''}" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 40 H40 L48 40 L54 22 L60 58 L66 10 L72 46 L78 40 H130 L138 40 L144 22 L150 58 L156 10 L162 46 L168 40 H220 L228 40 L234 22 L240 58 L246 10 L252 46 L258 40 H300"/></svg></div>
+  <div class="vit">${showV?[['PA','150×100'],['FC','123'],['FR','23'],['SatO₂','97%'],['Tax','38 °C'],['Glasgow','13']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join(''):'<p class="status">Sinais vitais aparecem após o exame na UPA.</p>'}</div>
+  ${ciwa!=null?`<div class="ciwa"><small>Última CIWA-Ar</small><b>${ciwa}</b></div>`:''}
+  <div class="prog2"><small>Decisões</small><div class="dots">${CASE.steps.map((_,i)=>`<i class="${i<doneN?'ok':i===S.step&&S.phase!=='end'?'cur':''}"></i>`).join('')}</div><span>${doneN} de ${N}</span></div>
+  <div class="errs"><small>Desfechos ruins</small><b>${errs}</b></div>`;
+}
+function scene(){
+ monitor(); document.onkeydown=null;
+ const el=document.getElementById('scene'), st=CASE.steps[S.step];
+ if(S.phase==='intro'){
+  el.innerHTML=`<div class="chart"><span class="pill">Caso clínico</span><h2>Plantão na UPA</h2>${CASE.intro.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+  <div class="rules"><h3>Como funciona</h3><ul>
+   <li>Você vai tomar ${CASE.steps.length} decisões clínicas, em ordem.</li>
+   <li>Uma escolha errada leva a um desfecho ruim para o paciente, com a explicação. Depois, você volta à mesma decisão até acertar.</li>
+   <li><b>Você só pode jogar uma vez.</b> Todas as escolhas, inclusive os erros, ficam registradas e vão para o PDF.</li>
+   <li>Se fechar a página, o jogo continua de onde parou neste navegador.</li></ul>
+   <button class="btn pri" id="go">Assumir o plantão</button></div>`;
+  document.getElementById('go').onclick=()=>{
+   if(!S.names.trim()){dlgBody.innerHTML=`<h2>Falta o nome</h2><p style="margin:0">Escreva o nome de quem vai fazer a atividade antes de começar. Ele aparece no PDF.</p><div class="row"><button class="btn pri" id="dok">Ok</button></div>`;
+    document.getElementById('dok').onclick=()=>{dlg.close();document.getElementById('names').focus()};openDlg();return}
+   S.phase='q';S.start=nowStr();save();scene();window.scrollTo(0,document.querySelector('.cgrid').offsetTop-10)};
+  return}
+ if(S.phase==='end'){
+  const errs=S.log.filter(x=>!x.ok).length, first=CASE.steps.filter((_,i)=>!S.log.some(x=>x.s===i&&!x.ok)).length;
+  el.innerHTML=`<div class="chart good"><span class="pill">Fim do plantão</span><h2>Caso concluído</h2><p>${esc(CASE.end)}</p>
+   <div class="sum"><div><b>${first}/${CASE.steps.length}</b><small>decisões certas de primeira</small></div><div><b>${errs}</b><small>desfechos ruins</small></div></div>
+   <p class="status">Início: ${esc(S.start)} · Fim: ${esc(S.end)}</p>
+   <div class="bar"><button class="btn pri" id="pdf">Gerar PDF para enviar</button></div>
+   <p class="status">O jogo já foi concluído e não pode ser refeito. Gere o PDF e envie na tarefa do Canvas.</p></div>`;
+  document.getElementById('pdf').onclick=askPrintCaso; return}
+ const head=`<span class="pill">Decisão ${S.step+1} de ${CASE.steps.length} · ${esc(st.title)}</span>`;
+ if(S.phase==='q'){
+  const tried=S.tried[S.step]||[];
+  el.innerHTML=`<div class="chart">${head}${st.ctx.map(p=>`<p>${esc(p)}</p>`).join('')}${st.ciwa!=null?`<p class="hl">CIWA-Ar na admissão: <b>${st.ciwa}</b></p>`:''}</div>
+   <h2 class="qq">${esc(st.q)}</h2>
+   <div class="choices">${st.opts.map((o,i)=>{const x=tried.includes(i);return `<button class="choice${x?' x':''}" data-i="${i}" ${x?'disabled aria-disabled="true"':''}><span class="lt">${'ABCD'[i]}</span><span>${esc(o.t)}${x?'<small>Já escolhida: levou a um desfecho ruim</small>':''}</span></button>`}).join('')}</div>`;
+  el.querySelectorAll('.choice:not(.x)').forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.i, o=st.opts[i];
+   S.log.push({s:S.step,o:i,ok:!!o.ok,t:nowStr()}); S.pick=i;
+   if(o.ok){S.phase='good'}else{S.phase='bad';(S.tried[S.step]=S.tried[S.step]||[]).push(i)}
+   save(); scene(); document.getElementById('scene').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'auto'});
+  });
+  return}
+ const o=st.opts[S.pick];
+ if(S.phase==='bad'){
+  el.innerHTML=`<div class="out bad">${head}<div class="badge">Desfecho desfavorável</div><h2>${esc(o.out)}</h2>
+   <p class="you">Sua escolha: ${esc(o.t)}</p><h3>Por que isso aconteceu?</h3><p>${esc(o.why)}</p>
+   <button class="btn pri" id="back">↺ Voltar à decisão</button></div>`;
+  document.getElementById('back').onclick=()=>{S.phase='q';save();scene()};
+  return}
+ const last=S.step===CASE.steps.length-1;
+ el.innerHTML=`<div class="out good">${head}<div class="badge">Boa conduta</div><h2>${esc(o.t)}</h2><p>${esc(st.good)}</p>${st.after?`<p class="hl">${esc(st.after)}</p>`:''}
+  <button class="btn pri" id="next">${last?'Encerrar o plantão':'Continuar o caso'} →</button></div>`;
+ document.getElementById('next').onclick=()=>{
+  if(last){S.phase='end';S.end=nowStr();save();party();scene()}
+  else{S.step++;S.phase='q';S.pick=null;save();scene()}
+  document.getElementById('scene').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'auto'})};
+}
+function askPrintCaso(){
+ if(!S.names.trim()){dlgBody.innerHTML=`<h2>Falta o nome</h2><p style="margin:0">Escreva o nome no topo da página. Ele aparece no PDF.</p><div class="row"><button class="btn pri" id="dok">Ok</button></div>`;
+  document.getElementById('dok').onclick=()=>{dlg.close();const n=document.getElementById('names');n.scrollIntoView();n.focus()};openDlg();return}
+ printCaso();
+}
+function printCaso(){
+ const errs=S.log.filter(x=>!x.ok).length;
+ const rows=CASE.steps.map((st,i)=>{const L=S.log.filter(x=>x.s===i);
+  return `<tr><td><b style="display:inline">${i+1}. ${esc(st.title)}</b><br>${esc(st.q)}</td><td>${L.length?L.map((x,k)=>`<div class="att ${x.ok?'y':'n'}"><b style="display:inline">${x.ok?'✓ Certa':'✗ Errada'}</b> (tentativa ${k+1}, ${esc(x.t.split(' ')[1])}): ${esc(st.opts[x.o].t)}${x.ok?'':`<br><i>Desfecho: ${esc(st.opts[x.o].out)}</i>`}</div>`).join(''):'<span class="blank">não respondida</span>'}</td></tr>`}).join('');
+ pr.innerHTML=`<h1>${esc(CTX)} · Atividade ${A.n}: ${esc(A.title)}</h1>
+  <div class="meta"><b>Nome(s):</b> ${esc(S.names)||'—'} &nbsp; | &nbsp; <b>Turma / grupo:</b> ${esc(S.turma)||'—'}<br><b>Início:</b> ${esc(S.start)||'—'} &nbsp; | &nbsp; <b>Fim:</b> ${esc(S.end)||'em andamento'} &nbsp; | &nbsp; <b>Desfechos ruins:</b> ${errs} &nbsp; | &nbsp; <b>Total de escolhas:</b> ${S.log.length}</div>
+  <table class="caso-p"><colgroup><col style="width:32%"><col></colgroup><thead><tr><th>Decisão</th><th>Escolhas, em ordem</th></tr></thead><tbody>${rows}</tbody></table>`;
+ try{window.print()}catch(e){}
+ setTimeout(()=>{
+  dlgBody.innerHTML=`<h2>Salvar em PDF</h2><p style="margin:0">Na janela de impressão, escolha <b>“Salvar como PDF”</b> como destino e salve. Depois anexe o arquivo na tarefa do Canvas.</p>
+  <p class="status" style="margin:0">Se a janela não abriu, use Ctrl+P (Windows) ou ⌘+P (Mac). No celular, use “Compartilhar” → “Imprimir”.</p>
+  <div class="row"><button class="btn pri" id="dok">Entendi</button></div>`;
+  document.getElementById('dok').onclick=()=>dlg.close(); openDlg();
+ },400);
+}
+
+/* ================= PISTAS ORGÂNICAS (marcar trechos) ================= */
+let PC=null;
+function pistas(a){
+ A=a; PC=PC||decodeCase(a.data); document.title=a.title+' · Saúde Mental';
+ S=store.get(key())||{};
+ S={names:'',turma:'',cur:0,sel:{},done:{},t:0,...S};
+ wasDone=isDone();
+ app.innerHTML=`<div class="wrap pz">
+  <a class="back" href="#">← Todas as atividades</a>
+  <div class="eyebrow">Atividade ${a.n} · ${esc(CTX)} · ${esc(a.kicker)}</div>
+  <h1>${esc(a.title)}</h1>
+  <p class="lead">Em cada caso, os sintomas parecem psiquiátricos. Use o marca-texto: clique nos trechos que fazem você suspeitar de uma <b>condição clínica antes de pensar em transtorno psiquiátrico</b>. Depois confirme. A resposta não pode ser alterada e o gabarito aparece logo em seguida. <b>Ao terminar, gere o PDF e envie na tarefa do Canvas.</b></p>
+  <div class="ids">
+   <label class="f">Nome(s) de quem fez a atividade<input id="names" autocomplete="name" placeholder="Nome completo de cada integrante"></label>
+   <label class="f">Turma / grupo<input id="turma" placeholder="Ex.: 5º período, grupo 2"></label>
+  </div>
+  <nav class="ctabs" id="ctabs" aria-label="Casos"></nav>
+  <div id="case"></div></div>`;
+ const n=document.getElementById('names'),t=document.getElementById('turma');
+ n.value=S.names;t.value=S.turma||TURMA;if(!S.turma&&TURMA){S.turma=TURMA}
+ n.oninput=()=>{S.names=n.value;save()};t.oninput=()=>{S.turma=t.value;save()};
+ drawCase();
+}
+function scoreOf(i){const c=PC[i], sel=S.sel[i]||[];
+ const hit=c.segs.filter((s,k)=>s.p&&sel.includes(k)).length, wrong=sel.filter(k=>!c.segs[k].p).length;
+ return {hit,tot:c.np,wrong}}
+function drawTabs(){
+ const el=document.getElementById('ctabs');
+ el.innerHTML=PC.map((c,i)=>{const d=S.done[i], sc=d?scoreOf(i):null;
+  return `<button class="ctab${i===S.cur?' cur':''}${d?' ok':''}" data-i="${i}" aria-current="${i===S.cur}">Caso ${c.n}${d?`<small>${sc.hit}/${sc.tot}</small>`:'<small>a fazer</small>'}</button>`}).join('')+
+  `<button class="ctab fin${S.cur===-1?' cur':''}" data-i="-1">Resumo<small>${Object.keys(S.done).length}/${PC.length}</small></button>`;
+ el.querySelectorAll('.ctab').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;save();drawCase();document.getElementById('ctabs').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'auto'})});
+}
+function drawCase(){
+ drawTabs();
+ const el=document.getElementById('case');
+ if(S.cur===-1){summaryView(el);return}
+ const i=S.cur, c=PC[i], d=!!S.done[i], sel=S.sel[i]||[];
+ const txt=c.segs.map((s,k)=>{
+  if(s.x)return esc(s.t);
+  const on=sel.includes(k);
+  if(!d)return `<span class="seg${on?' on':''}" role="button" tabindex="0" aria-pressed="${on}" data-k="${k}">${esc(s.t)}</span>`;
+  const cls=s.p?(on?'hit':'miss'):(on?'wrong':'');
+  const tag=s.p?(on?'<sup>✓</sup>':'<sup>faltou</sup>'):(on?'<sup>✗</sup>':'');
+  return cls?`<span class="seg ${cls}">${esc(s.t)}${tag}</span>`:esc(s.t);
+ }).join('');
+ const sc=d?scoreOf(i):null;
+ el.innerHTML=`<article class="vcard${d?' answered':''}">
+  <header><span class="mag" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="4"/><path d="M25 25 L35 35" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
+   <div><b>Caso ${c.n} de ${PC.length}</b><span>${esc(c.who)}</span></div></header>
+  <p class="vtext">${txt}</p>
+  ${d?'':`<div class="bar"><span class="status" id="cnt">${sel.length} trecho(s) marcado(s)</span><button class="btn" id="clr" ${sel.length?'':'disabled'}>Limpar marcações</button><button class="btn pri" id="ok">Confirmar e ver gabarito</button></div>`}
+ </article>
+ ${d?`<section class="gab">
+  <div class="score3"><div class="g"><b>${sc.hit}/${sc.tot}</b><small>pistas encontradas</small></div><div class="r"><b>${sc.wrong}</b><small>marcações fora do gabarito</small></div></div>
+  <h2>${esc(c.title)}</h2>
+  <p><b>Por que pensar em causa clínica:</b> ${esc(c.why)}</p>
+  <h3>As pistas</h3><ul class="plist">${c.segs.map((s,k)=>s.p?`<li class="${sel.includes(k)?'y':'n'}"><span>${sel.includes(k)?'✓ Você marcou':'Faltou marcar'}</span><b>“${esc(s.t)}”</b> ${esc(s.p)}</li>`:'').join('')}</ul>
+  ${sc.wrong?`<p class="status">Os trechos riscados em vermelho descrevem sintomas ou contexto psiquiátrico. Eles fazem parte do quadro, mas não indicam, sozinhos, causa clínica.</p>`:''}
+  <p class="nextp"><b>Próximo passo:</b> ${esc(c.next)}</p>
+  <div class="bar"><button class="btn pri" id="nx">${nextPending(i)===-1?'Ver resumo':'Próximo caso'} →</button></div></section>`:''}`;
+ if(!d){
+  const toggle=k=>{const L=S.sel[i]=S.sel[i]||[]; const p=L.indexOf(k); p<0?L.push(k):L.splice(p,1); save();
+   const sp=el.querySelector(`.seg[data-k="${k}"]`); const on=L.includes(k); sp.classList.toggle('on',on); sp.setAttribute('aria-pressed',on);
+   document.getElementById('cnt').textContent=`${L.length} trecho(s) marcado(s)`; document.getElementById('clr').disabled=!L.length};
+  el.querySelectorAll('.seg').forEach(sp=>{sp.onclick=()=>toggle(+sp.dataset.k);sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(+sp.dataset.k)}}});
+  document.getElementById('clr').onclick=()=>{S.sel[i]=[];save();drawCase()};
+  document.getElementById('ok').onclick=()=>{
+   const n=(S.sel[i]||[]).length;
+   dlgBody.innerHTML=`<h2>Confirmar a resposta do caso ${c.n}?</h2><p style="margin:0">${n?`Você marcou ${n} trecho(s).`:'Você não marcou nenhum trecho.'} Depois de confirmar, não será possível mudar, e o gabarito vai aparecer.</p>
+   <div class="row"><button class="btn" id="dn">Voltar e revisar</button><button class="btn pri" id="dy">Confirmar</button></div>`;
+   document.getElementById('dn').onclick=()=>dlg.close();
+   document.getElementById('dy').onclick=()=>{dlg.close();S.done[i]=nowStr();save();drawCase();const g=document.querySelector('.gab');if(g)g.scrollIntoView({block:'start',behavior:motionOK()?'smooth':'auto'});if(isDone())party()};
+   openDlg()};
+ } else {
+  document.getElementById('nx').onclick=()=>{S.cur=nextPending(i);save();drawCase();document.getElementById('ctabs').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'auto'})};
+ }
+}
+function nextPending(i){for(let k=1;k<=PC.length;k++){const j=(i+k)%PC.length;if(!S.done[j])return j}return -1}
+function summaryView(el){
+ const done=Object.keys(S.done).length, all=done===PC.length;
+ let hit=0,tot=0,wrong=0; PC.forEach((c,i)=>{if(S.done[i]){const s=scoreOf(i);hit+=s.hit;tot+=s.tot;wrong+=s.wrong}});
+ el.innerHTML=`<section class="gab"><h2>${all?'Todos os casos respondidos!':'Resumo parcial'}</h2>
+  <div class="score3"><div><b>${done}/${PC.length}</b><small>casos respondidos</small></div><div class="g"><b>${hit}/${tot}</b><small>pistas encontradas</small></div><div class="r"><b>${wrong}</b><small>marcações fora do gabarito</small></div></div>
+  <table class="sumt"><thead><tr><th>Caso</th><th>Condição clínica</th><th>Pistas</th><th>Fora</th></tr></thead><tbody>${PC.map((c,i)=>{const s=S.done[i]?scoreOf(i):null;return `<tr><td>${c.n}</td><td>${S.done[i]?esc(c.title):'<span class="status">ainda não respondido</span>'}</td><td>${s?s.hit+'/'+s.tot:'—'}</td><td>${s?s.wrong:'—'}</td></tr>`}).join('')}</tbody></table>
+  <div class="bar"><button class="btn pri" id="pdf">Gerar PDF para enviar</button></div></section>`;
+ document.getElementById('pdf').onclick=askPrintPistas;
+}
+function askPrintPistas(){
+ const miss=PC.length-Object.keys(S.done).length, msgs=[];
+ if(!S.names.trim())msgs.push('Escreva o nome de quem fez a atividade (no topo da página) — ele aparece no PDF.');
+ if(miss)msgs.push(`Ainda há ${miss} caso(s) sem resposta confirmada.`);
+ if(!msgs.length){printPistas();return}
+ dlgBody.innerHTML=`<h2>Antes de gerar o PDF</h2>${msgs.map(m=>`<p style="margin:0">${esc(m)}</p>`).join('')}
+ <div class="row"><button class="btn" id="dn">Voltar</button>${S.names.trim()?'<button class="btn pri" id="dy">Gerar assim mesmo</button>':''}</div>`;
+ document.getElementById('dn').onclick=()=>{dlg.close();if(!S.names.trim()){const n=document.getElementById('names');n.scrollIntoView();n.focus()}};
+ const y=document.getElementById('dy'); if(y)y.onclick=()=>{dlg.close();printPistas()};
+ openDlg();
+}
+function printPistas(){
+ const d=new Date(), dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ let hit=0,tot=0,wrong=0;
+ const rows=PC.map((c,i)=>{ if(!S.done[i])return `<tr><td><b style="display:inline">Caso ${c.n}</b><br>${esc(c.who)}</td><td colspan="2"><span class="blank">não respondido</span></td></tr>`;
+  const s=scoreOf(i); hit+=s.hit;tot+=s.tot;wrong+=s.wrong; const sel=S.sel[i]||[];
+  const marked=sel.slice().sort((a,b)=>a-b).map(k=>`<div class="att ${c.segs[k].p?'y':'n'}">${c.segs[k].p?'✓':'✗'} ${esc(c.segs[k].t.trim())}</div>`).join('')||'<span class="blank">nenhum trecho marcado</span>';
+  const missed=c.segs.filter((x,k)=>x.p&&!sel.includes(k)).map(x=>esc(x.t)).join('; ');
+  return `<tr><td><b style="display:inline">Caso ${c.n}</b><br>${esc(c.who)}<br><i>${esc(c.title)}</i><br><b style="display:inline">${s.hit}/${s.tot} pistas · ${s.wrong} fora</b></td><td>${marked}</td><td>${missed||'—'}</td></tr>`}).join('');
+ pr.innerHTML=`<h1>${esc(CTX)} · Atividade ${A.n}: ${esc(A.title)}</h1>
+  <div class="meta"><b>Nome(s):</b> ${esc(S.names)||'—'} &nbsp; | &nbsp; <b>Turma / grupo:</b> ${esc(S.turma)||'—'} &nbsp; | &nbsp; <b>Gerado em:</b> ${dt}<br><b>Total:</b> ${hit}/${tot} pistas encontradas · ${wrong} marcações fora do gabarito · ${Object.keys(S.done).length}/${PC.length} casos respondidos</div>
+  <table class="caso-p"><colgroup><col style="width:24%"><col style="width:46%"><col></colgroup><thead><tr><th>Caso</th><th>Trechos marcados (✓ pista · ✗ fora do gabarito)</th><th>Pistas não marcadas</th></tr></thead><tbody>${rows}</tbody></table>`;
+ try{window.print()}catch(e){}
+ setTimeout(()=>{
+  dlgBody.innerHTML=`<h2>Salvar em PDF</h2><p style="margin:0">Na janela de impressão, escolha <b>“Salvar como PDF”</b> como destino e salve. Depois anexe o arquivo na tarefa do Canvas.</p>
+  <p class="status" style="margin:0">Se a janela não abriu, use Ctrl+P (Windows) ou ⌘+P (Mac). No celular, use “Compartilhar” → “Imprimir”.</p>
+  <div class="row"><button class="btn pri" id="dok">Entendi</button></div>`;
+  document.getElementById('dok').onclick=()=>dlg.close(); openDlg();
+ },400);
+}
+
+function route(){
+ const id=ONLY||location.hash.slice(1), a=ACTIVITIES.find(x=>x.id===id&&x.status==='aberta');
+ if(dlg.open)dlg.close();
+ document.onkeydown=null;
+ a?(a.type==='trilha'?trilha(a):a.type==='caso'?caso(a):a.type==='pistas'?pistas(a):activity(a)):home(); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
